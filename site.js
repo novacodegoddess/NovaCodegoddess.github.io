@@ -101,4 +101,99 @@
       }, 360);
     });
   }
+
+  /* ---------- Living record: hunts.json drives the numbers band
+     (home) and the trophy wall (huntress). Static HTML carries the
+     same values as a fallback; a failed fetch changes nothing. --- */
+  var band = document.getElementById("numbersBand");
+  var log = document.getElementById("huntLog");
+  if (band || log) {
+    fetch("hunts.json", { cache: "no-cache" })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (data) {
+        if (!data) return;
+        if (band && Array.isArray(data.numbers)) {
+          band.innerHTML = "";
+          data.numbers.forEach(function (n, i) {
+            var cell = document.createElement("div");
+            cell.className = "stat reveal in";
+            cell.setAttribute("role", "listitem");
+            if (i) cell.style.setProperty("--d", (i * 0.08).toFixed(2) + "s");
+            var b = document.createElement("b"); b.textContent = n.value;
+            var s = document.createElement("span"); s.textContent = n.label;
+            cell.appendChild(b); cell.appendChild(s);
+            band.appendChild(cell);
+          });
+        }
+        if (log && Array.isArray(data.hunts)) {
+          log.innerHTML = "";
+          data.hunts.forEach(function (h) {
+            var art = document.createElement("article");
+            art.className = "hunt-entry reveal in tone-" + (h.tone || "landed");
+            var head = document.createElement("div");
+            head.className = "hunt-head";
+            var when = document.createElement("span");
+            when.className = "hunt-date"; when.textContent = h.date;
+            var chip = document.createElement("span");
+            chip.className = "chip"; chip.textContent = h.status;
+            head.appendChild(when); head.appendChild(chip);
+            var title = document.createElement("h3"); title.textContent = h.title;
+            var body = document.createElement("p"); body.textContent = h.detail;
+            art.appendChild(head); art.appendChild(title); art.appendChild(body);
+            if (Array.isArray(h.lines) && h.lines.length) {
+              var pre = document.createElement("pre");
+              pre.className = "hunt-lines";
+              pre.textContent = h.lines.join("\n");
+              art.appendChild(pre);
+            }
+            log.appendChild(art);
+          });
+        }
+      })
+      .catch(function () { /* fallback content already on the page */ });
+  }
+
+  /* ---------- Lightbox (huntress gallery) ---------- */
+  var lb = document.getElementById("lightbox");
+  var triggers = Array.prototype.slice.call(document.querySelectorAll("[data-lightbox]"));
+  if (lb && triggers.length) {
+    var lbImg = document.getElementById("lbImg");
+    var lbCap = document.getElementById("lbCaption");
+    var lbClose = document.getElementById("lbClose");
+    var lbPrev = document.getElementById("lbPrev");
+    var lbNext = document.getElementById("lbNext");
+    var cur = 0, lastFocus = null;
+    function show(i) {
+      cur = (i + triggers.length) % triggers.length;
+      var img = triggers[cur].querySelector("img");
+      lbImg.src = triggers[cur].getAttribute("data-lightbox");
+      lbImg.alt = img ? img.alt : "";
+      lbCap.textContent = triggers[cur].getAttribute("data-caption") || (img ? img.alt : "");
+    }
+    function open(i) {
+      lastFocus = document.activeElement;
+      show(i);
+      lb.hidden = false;
+      document.body.style.overflow = "hidden";
+      lbClose.focus();
+    }
+    function close() {
+      lb.hidden = true;
+      document.body.style.overflow = "";
+      if (lastFocus && lastFocus.focus) lastFocus.focus();
+    }
+    triggers.forEach(function (t, i) {
+      t.addEventListener("click", function () { open(i); });
+    });
+    lbClose.addEventListener("click", close);
+    lbPrev.addEventListener("click", function () { show(cur - 1); });
+    lbNext.addEventListener("click", function () { show(cur + 1); });
+    lb.addEventListener("click", function (e) { if (e.target === lb) close(); });
+    document.addEventListener("keydown", function (e) {
+      if (lb.hidden) return;
+      if (e.key === "Escape") close();
+      else if (e.key === "ArrowLeft") show(cur - 1);
+      else if (e.key === "ArrowRight") show(cur + 1);
+    });
+  }
 })();
