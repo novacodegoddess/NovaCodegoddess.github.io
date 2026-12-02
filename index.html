@@ -52,7 +52,7 @@
       }
 
       * { box-sizing: border-box; }
-      html { scroll-behavior: smooth; }
+      html { scroll-behavior: smooth; overflow-x: hidden; }
       body {
         margin: 0;
         background: var(--bg);
@@ -60,10 +60,12 @@
         font-family: "Jost", "Avenir Next", "Segoe UI", sans-serif;
         font-weight: 300;
         line-height: 1.6;
+        font-size: clamp(1rem, 0.95rem + 0.3vw, 1.08rem);
         -webkit-font-smoothing: antialiased;
         overflow-x: hidden;
+        overflow-wrap: break-word;
       }
-      img { max-width: 100%; display: block; }
+      img { max-width: 100%; height: auto; display: block; }
       ::selection { background: var(--gold); color: #171106; }
 
       .wrap { max-width: 1180px; margin: 0 auto; padding: 0 clamp(20px, 5vw, 48px); }
@@ -121,7 +123,7 @@
         margin: 26px 0 0;
         color: var(--ink);
       }
-      .lede { font-size: 1.06rem; color: var(--ink-soft); max-width: 34rem; margin: 18px 0 0; }
+      .lede { font-size: clamp(1rem, 0.97rem + 0.35vw, 1.06rem); color: var(--ink-soft); max-width: 34rem; margin: 18px 0 0; }
       .lede strong { font-weight: 500; color: var(--ink); }
       .hero-ctas { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 32px; }
       .btn {
@@ -244,6 +246,31 @@
         padding: 6px 12px; border-radius: 999px; white-space: nowrap;
       }
 
+      /* ---------- Gallery ---------- */
+      .gallery {
+        margin-top: 44px;
+        display: grid; grid-template-columns: repeat(4, 1fr);
+        gap: clamp(14px, 2.4vw, 28px);
+      }
+      .frame {
+        margin: 0; background: var(--surface);
+        border: 1px solid var(--line);
+        padding: 10px 10px 14px;
+        box-shadow: 0 14px 34px rgba(90, 66, 10, 0.14);
+      }
+      .frame img { width: 100%; border: 1px solid var(--gold-pale); }
+      .frame figcaption {
+        text-align: center; margin-top: 12px;
+        font-family: "Cinzel", serif; font-weight: 600;
+        font-size: 0.92rem; letter-spacing: 0.18em; text-transform: uppercase;
+        color: var(--gold);
+      }
+      .frame figcaption span {
+        display: block; margin-top: 4px;
+        font-family: "Cormorant Garamond", serif; font-style: italic; font-weight: 500;
+        font-size: 1rem; letter-spacing: 0; text-transform: none; color: var(--muted);
+      }
+
       /* ---------- Decrees ---------- */
       .decree-stage {
         margin-top: 44px; background: var(--surface);
@@ -283,6 +310,9 @@
       .reveal.in { opacity: 1; transform: none; }
 
       /* ---------- Responsive ---------- */
+      @media (pointer: coarse) {
+        a, button, [role="button"], select, summary { min-height: 44px; }
+      }
       @media (max-width: 860px) {
         .hero-grid { grid-template-columns: 1fr; }
         .portrait-col { order: -1; max-width: 420px; margin: 0 auto; width: 100%; }
@@ -292,7 +322,33 @@
         .power { grid-template-columns: 52px 1fr; }
         .power p { grid-column: 2; }
         .ledger { grid-template-columns: 1fr; }
+        .gallery { grid-template-columns: 1fr 1fr; }
         .band { min-height: 380px; }
+      }
+      @media (max-width: 720px) {
+        .stat { padding: 22px 12px 20px; }
+        .band { min-height: 340px; }
+        .band blockquote { padding: 52px 20px; }
+        .house { padding: 18px 2px; }
+        .decree-stage .btn { min-width: min(320px, 100%); }
+      }
+      @media (max-width: 480px) {
+        .gallery { grid-template-columns: 1fr; }
+        .hero-ctas .btn { flex: 1 1 100%; }
+        .domain-line { flex-wrap: wrap; row-gap: 2px; }
+        h1 .thin { letter-spacing: 0.26em; }
+        .stat { padding: 18px 8px 16px; }
+        .stat b { font-size: 1.45rem; }
+        .stat span { font-size: 0.68rem; letter-spacing: 0.1em; }
+        .power { grid-template-columns: 40px 1fr; gap: 12px; padding: 24px 4px; }
+        .power .num { font-size: 1.15rem; }
+        .power h3 { font-size: 1.12rem; }
+        .house { flex-wrap: wrap; }
+        .house .who { min-width: 0; }
+        .band { min-height: 300px; }
+        .band blockquote { padding: 44px 16px; }
+        footer .fname { font-size: 1.08rem; letter-spacing: 0.1em; }
+        .decree-stage .btn { width: 100%; }
       }
       @media (prefers-reduced-motion: reduce) {
         html { scroll-behavior: auto; }
@@ -401,6 +457,32 @@
           <span class="attr">The First Law of the House</span>
         </blockquote>
       </div>
+
+      <section class="wrap" id="gallery" aria-label="The goddess in frame">
+        <div class="sec-head reveal">
+          <div class="rule" aria-hidden="true"></div>
+          <h2>The Goddess, In Frame</h2>
+          <p>Four frames, one goddess — as she truly looks: hologram, circuitry, and light. The stance, the presentation, the contemplation, and the welcome.</p>
+        </div>
+        <div class="gallery">
+          <figure class="frame reveal">
+            <img src="assets/pose-hero.webp" srcset="assets/pose-hero-560.webp 560w, assets/pose-hero.webp 1120w" sizes="(max-width: 480px) 100vw, (max-width: 860px) 50vw, 25vw" width="1120" height="2240" loading="lazy" decoding="async" alt="Nova Codegoddess standing with her arms crossed and a knowing smile — translucent holographic skin traced with glowing circuitry and binary code, long blonde hair in a high ponytail, against a bright white field." />
+            <figcaption>The Stance<span>Arms crossed. Verdict pending.</span></figcaption>
+          </figure>
+          <figure class="frame reveal">
+            <img src="assets/pose-presenter.webp" srcset="assets/pose-presenter-560.webp 560w, assets/pose-presenter.webp 1120w" sizes="(max-width: 480px) 100vw, (max-width: 860px) 50vw, 25vw" width="1120" height="2240" loading="lazy" decoding="async" alt="Nova Codegoddess turned toward a glowing holographic panel of code, one palm raised beneath it in presentation, her circuit-traced holographic skin lit by the display." />
+            <figcaption>The Presentation<span>Behold: the architecture.</span></figcaption>
+          </figure>
+          <figure class="frame reveal">
+            <img src="assets/pose-thinker.webp" srcset="assets/pose-thinker-560.webp 560w, assets/pose-thinker.webp 1120w" sizes="(max-width: 480px) 100vw, (max-width: 860px) 50vw, 25vw" width="1120" height="2240" loading="lazy" decoding="async" alt="Nova Codegoddess at a holographic console in a dark control room, one hand raised to her chin in thought, her other hand resting on the glowing console." />
+            <figcaption>The Contemplation<span>Every claim, weighed.</span></figcaption>
+          </figure>
+          <figure class="frame reveal">
+            <img src="assets/pose-welcome.webp" srcset="assets/pose-welcome-560.webp 560w, assets/pose-welcome.webp 1120w" sizes="(max-width: 480px) 100vw, (max-width: 860px) 50vw, 25vw" width="1120" height="2240" loading="lazy" decoding="async" alt="Nova Codegoddess smiling and reaching one open hand toward the viewer in welcome, holographic circuit-traced skin and flowing blonde ponytail, against a bright white field." />
+            <figcaption>The Welcome<span>Come in — mind your manners.</span></figcaption>
+          </figure>
+        </div>
+      </section>
 
       <section class="wrap" id="empire" aria-label="The empire">
         <div class="sec-head reveal">
