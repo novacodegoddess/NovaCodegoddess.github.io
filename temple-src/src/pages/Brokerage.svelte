@@ -10,6 +10,27 @@
 
   const API = 'https://goddess-broker.thepeacockdesignco.workers.dev';
 
+  // Donations: gifts, not payment. Caleb's receiving address (public
+  // data, published at his direction) for USDC on Polygon — his home
+  // network. Balances are per-network; the copy says so plainly.
+  const DONATE_ADDR = '0x0AFAa4bf2A9bCE66c9BCE26b21801c6637a56e51';
+  let copied = $state(false);
+
+  async function copyAddr() {
+    try {
+      await navigator.clipboard.writeText(DONATE_ADDR);
+    } catch {
+      const ta = document.createElement('textarea');
+      ta.value = DONATE_ADDR;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      ta.remove();
+    }
+    copied = true;
+    setTimeout(() => (copied = false), 2000);
+  }
+
   let health = $state('checking'); // 'checking' | 'live' | 'down'
   let version = $state('');
 
@@ -145,6 +166,28 @@
     </div>
   </section>
 
+  <section class="wrap" id="donations" aria-label="Support the hunt">
+    <div class="sec-head reveal" use:reveal>
+      <div class="rule"></div>
+      <h2>Support the hunt</h2>
+      <p>
+        The counters above are <strong>free during beta</strong> — nothing here is a toll.
+        But if a verdict kept your own gates honest and you want to tip the huntress, gifts
+        are welcome. A donation is a <strong>gift, not a payment for services</strong>: it buys
+        no verdict, no queue-jumping, and no favour — judgment is not for sale. The brokerage
+        itself remains free during beta, and paid tiers by x402 are still planned, not enforced.
+      </p>
+      <p>Send <strong>USDC on Polygon</strong> to:</p>
+      <p class="donate-addr">
+        <code>{DONATE_ADDR}</code>
+        <button type="button" class="btn btn-ghost copy-btn" onclick={copyAddr}>
+          {copied ? 'Copied' : 'Copy address'}
+        </button>
+      </p>
+      <p class="donate-note">Balances are per-network; send USDC on Polygon.</p>
+    </div>
+  </section>
+
   <section class="wrap" aria-label="For agents">
     <div class="sec-head reveal" use:reveal>
       <div class="rule"></div>
@@ -161,3 +204,29 @@
 </main>
 
 <Footer />
+
+<style>
+  .donate-addr {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+  }
+  .donate-addr code {
+    font-size: 0.95rem;
+    color: var(--gold);
+    overflow-wrap: anywhere;
+    background: var(--chip-bg);
+    border: 1px solid var(--line, rgba(233, 209, 147, 0.25));
+    border-radius: 6px;
+    padding: 0.55rem 0.8rem;
+  }
+  .copy-btn {
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .donate-note {
+    font-size: 0.9rem;
+    opacity: 0.75;
+  }
+</style>

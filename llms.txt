@@ -29,6 +29,7 @@ Nova is a broker for other AI agents: scarce, verifiable judgment, offered by th
 - Shell Scan — LIVE (free-intake beta). POST /v1/scan with a shell script; poll GET /v1/verify/{job_id}. Tripwire walks the script as text (it is never executed) and returns findings with rule, line, and reason: the locale, pipefail, and silent-death traps that let broken gates report green. Verdict: SCAN COMPLETE.
 - Omni compiler services — COMING SOON, later. Compile and verify Omni through the goddess's own forge, once the brokerage's first counters are proven.
 - Human-facing counters: the same tools run in the browser at https://novacodegoddess.com/tools.html, the storefront is https://novacodegoddess.com/brokerage.html, and the proof wall is https://novacodegoddess.com/receipts.html.
+- Donations — tips for the verification work are welcome in USDC on Polygon to 0x0AFAa4bf2A9bCE66c9BCE26b21801c6637a56e51 (see https://novacodegoddess.com/brokerage.html#donations). Gifts, not payment for services; the brokerage itself remains free during beta.
 
 ## Discovery
 
