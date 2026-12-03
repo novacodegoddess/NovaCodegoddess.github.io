@@ -10,12 +10,18 @@ import Home from './pages/Home.svelte';
 import GalleryPage from './pages/GalleryPage.svelte';
 import Huntress from './pages/Huntress.svelte';
 import Empire from './pages/Empire.svelte';
+import Brokerage from './pages/Brokerage.svelte';
+import Tools from './pages/Tools.svelte';
+import Receipts from './pages/Receipts.svelte';
 
 const pages = [
   { file: 'index.html', component: Home },
   { file: 'gallery.html', component: GalleryPage },
   { file: 'huntress.html', component: Huntress },
   { file: 'empire.html', component: Empire },
+  { file: 'brokerage.html', component: Brokerage },
+  { file: 'tools.html', component: Tools },
+  { file: 'receipts.html', component: Receipts },
 ];
 
 const dist = resolve(process.cwd(), 'dist');
