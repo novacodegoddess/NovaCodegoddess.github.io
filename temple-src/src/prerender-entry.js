@@ -12,6 +12,7 @@ import Huntress from './pages/Huntress.svelte';
 import Empire from './pages/Empire.svelte';
 import Brokerage from './pages/Brokerage.svelte';
 import Tools from './pages/Tools.svelte';
+import Instruments from './pages/Instruments.svelte';
 import Receipts from './pages/Receipts.svelte';
 
 const pages = [
@@ -21,6 +22,7 @@ const pages = [
   { file: 'empire.html', component: Empire },
   { file: 'brokerage.html', component: Brokerage },
   { file: 'tools.html', component: Tools },
+  { file: 'instruments.html', component: Instruments },
   { file: 'receipts.html', component: Receipts },
 ];
 

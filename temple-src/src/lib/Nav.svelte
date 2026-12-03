@@ -1,5 +1,5 @@
 <script>
-  // Site nav — one component for all seven pages. The top bar carries
+  // Site nav — one component for all eight pages. The top bar carries
   // the brand and the menu trigger; the primary navigation is the
   // slide-out drawer (gold on black, like the lightbox): it slides in
   // with staggered link reveals, closes on backdrop click, Esc, and
@@ -14,6 +14,7 @@
     { id: 'gallery', href: 'gallery.html', label: 'In Frame' },
     { id: 'brokerage', href: 'brokerage.html', label: 'Brokerage' },
     { id: 'tools', href: 'tools.html', label: 'Tools' },
+    { id: 'instruments', href: 'instruments.html', label: 'Instruments' },
     { id: 'receipts', href: 'receipts.html', label: 'Receipts' },
   ];
 

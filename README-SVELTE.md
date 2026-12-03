@@ -17,9 +17,9 @@ All source is in **`temple-src/`** in this repo:
   band and the trophy wall — and `src/data/receipts.json`, the broker
   job records baked into the Receipts page (fetched live from the
   broker API at build time; refresh by re-fetching, never by editing).
-- The seven root HTML files in `temple-src/` (`index.html`,
+- The eight root HTML files in `temple-src/` (`index.html`,
   `huntress.html`, `empire.html`, `gallery.html`, `brokerage.html`,
-  `tools.html`, `receipts.html`) are the Vite entry shells; their
+  `tools.html`, `instruments.html`, `receipts.html`) are the Vite entry shells; their
   `<head>`s are carried from the live pages.
 - `public/` — files copied verbatim into the build output: the agent
   artifacts (`llms.txt`, `robots.txt`, `sitemap.xml`,
@@ -37,7 +37,7 @@ npm ci          # or npm install — package.json + package-lock.json are pinned
 npm run build   # sync data -> Vite build -> SSR prerender -> dist/
 ```
 
-The build emits `temple-src/dist/`: seven prerendered static HTML pages
+The build emits `temple-src/dist/`: eight prerendered static HTML pages
 (real markup, readable with no JS) that the client entries hydrate, plus
 hashed JS/CSS chunks under `assets/`. **What is served at the repo root
 is that `dist/` output, copied over the root.** GitHub Pages serves the

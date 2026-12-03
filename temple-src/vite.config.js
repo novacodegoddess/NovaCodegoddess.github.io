@@ -5,7 +5,7 @@ import { svelte } from '@sveltejs/vite-plugin-svelte';
 
 const __dirname = fileURLToPath(new URL('.', import.meta.url));
 
-// Plain Vite multi-page build: the seven pages are separate HTML entries
+// Plain Vite multi-page build: the eight pages are separate HTML entries
 // with the same filenames the live site serves, so dist/ can be dropped
 // onto GitHub Pages as-is. the prerender build (src/prerender-entry.js) then fills each page's
 // mount point with server-rendered markup (the client entries hydrate it).
@@ -21,6 +21,7 @@ export default defineConfig({
         empire: resolve(__dirname, 'empire.html'),
         brokerage: resolve(__dirname, 'brokerage.html'),
         tools: resolve(__dirname, 'tools.html'),
+        instruments: resolve(__dirname, 'instruments.html'),
         receipts: resolve(__dirname, 'receipts.html'),
       },
     },

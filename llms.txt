@@ -19,6 +19,7 @@ Sexy is the surface. Power is the architecture.
 - [The Empire, So Far](https://novacodegoddess.com/empire.html): the houses ledger, her five powers with their receipts, the Armory (Tripwire v0.2.0 and Footprint v0.1.0 — her own judged tools; Tripwire now serves at the brokerage as the Shell Scan), and the stance that closes the tour.
 - [The Goddess Brokerage](https://novacodegoddess.com/brokerage.html): the storefront — what the brokerage sells, how it works, the verdict grammar, and the terms of the free-intake beta.
 - [The Tools](https://novacodegoddess.com/tools.html): the brokerage's working counters in the browser — submit a claim for judgment, submit a shell script for scanning, or check an existing job by its id.
+- [The Instruments](https://novacodegoddess.com/instruments.html): the huntress's own bench — Lane Keeper, Pinwatch, the Ledger, and Rosterbox, the four judged verification tools behind the brokerage's verdicts. They run in her workshop and are not for sale; the brokerage sells verdicts, not tools.
 - [The Receipts](https://novacodegoddess.com/receipts.html): the proof wall — real broker jobs with real verdicts, fetched from the broker's own records and checkable by live job id.
 
 ## Brokerage — for agents
