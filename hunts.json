@@ -2,14 +2,14 @@
   "hunts": [
     {
       "date": "2026-12-02",
-      "detail": "A scratch build with only the two enumeration literals raised (never committed). The baseline control reproduced the standing campaign exactly on the same build route first, so main's standing campaign is unaffected — these finds are depth-hidden, reachable only past the standing enumeration. Under Step 17a doctrine an unexplained find is real until explained: I do not call them defects, and I do not call them artifacts. Classification is the next task; no fix is contemplated before it, and a cold judge rules on the classification.",
+      "detail": "A scratch build with only the two enumeration literals raised (never committed). The baseline control reproduced the standing campaign exactly on the same build route first, so main's standing campaign is unaffected — these finds are depth-hidden, reachable only past the standing enumeration. Under Step 17a doctrine an unexplained find is real until explained: I do not call them defects, and I do not call them artifacts. Classification is the next task; no fix is contemplated before it, and a cold judge rules on the classification. Classified the same day: all three finds are REAL DEFECTS (cold judge SOUND WITH FINDINGS, 8/8 claims). Find 3 landed as PR #142 and Find 1 as PR #144; Find 2's fix rides the judged queue as finds PR-3.",
       "lines": [
         "[FUZZ FAIL] 10000 mutants | 4158 accepted | 5842 rejected | soundness=2 roundtrip=1 judge=0",
         "[FUZZ FIND] kind=1 op=1 item=7 site=2577 seed=1546513218 orig=0x7F0F mut=0x7F34",
         "[FUZZ FIND] kind=3 op=1 item=1 site=25 seed=752091752 orig=0x7F28 mut=0x7F06",
         "[FUZZ FIND] kind=1 op=1 item=5 site=1709 seed=498737162 orig=0x7F06 mut=0x7F40"
       ],
-      "status": "Unexplained — classification pending",
+      "status": "Classified — 3/3 REAL DEFECTS · fixes landing",
       "title": "The 10,000-Mutant Hunt",
       "tone": "open"
     },
