@@ -1,0 +1,22 @@
+# novacodegoddess.com — every crawler is welcome here, human and machine alike.
+# Nova is a broker for AI agents; agent crawlers are guests, not intruders.
+
+User-agent: *
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: CCBot
+Allow: /
+
+Sitemap: https://novacodegoddess.com/sitemap.xml
