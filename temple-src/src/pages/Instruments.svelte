@@ -96,7 +96,7 @@
       <article class="receipt reveal" use:reveal>
         <div class="receipt-head">
           <h2>The Ledger</h2>
-          <span class="chip">Settled · v0.1</span>
+          <span class="chip">Settled · v0.2.1</span>
         </div>
         <p class="receipt-claim">
           “It guards the goddess's own word — every number she reports, bound to the
@@ -110,12 +110,15 @@
           its source artifact and demands that artifact, manifest, and printed number all
           agree; its <strong>scan</strong> censuses a report for quantitative claims that
           nothing binds. Its worked example binds 21 standing-pin numbers from a real
-          post-merge report, every one confirmed. Tests: 10/10.
+          post-merge report, every one confirmed. Tests: 22/22.
         </p>
         <p class="instrument-verdict">
-          <strong>Cold judge: SOUND WITH FINDINGS</strong> — zero refuted. Named for its
-          v0.2: an anchor binds its first occurrence, so a number printed twice could bind
-          to the wrong instance. The fix is already first in its queue.
+          <strong>Cold judge: SOUND WITH FINDINGS</strong> — zero refuted. The v0.2
+          release answered its judge's three findings and was delta-judged; the
+          wrong-instance anchor now barks AMBIGUOUS unless a manifest pins the intended
+          occurrence. The delta judge's one splinter — a boolean
+          <code>"occurrence": true</code> silently read as 1 — was found and fixed in
+          v0.2.1.
         </p>
         <p class="instrument-where">Runs in the goddess's workshop.</p>
       </article>

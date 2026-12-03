@@ -25,7 +25,7 @@ import{C as e,F as t,J as n,L as r,P as i,T as a,h as o,i as s,n as c,r as l,x a
           queue with their names on them. Tests: 14/14.</p> <p class="instrument-verdict"><strong>Cold judge: SOUND WITH FINDINGS.</strong> On the record: its consensus
           rule trusts gate positions absolutely, so a stale gate would convict honest
           prose — the failure mode is documented in its own report, and on main it cuts
-          the right way.</p> <p class="instrument-where">Runs in the goddess's workshop.</p></article> <article class="receipt reveal"><div class="receipt-head"><h2>The Ledger</h2> <span class="chip">Settled · v0.1</span></div> <p class="receipt-claim">“It guards the goddess's own word — every number she reports, bound to the
+          the right way.</p> <p class="instrument-where">Runs in the goddess's workshop.</p></article> <article class="receipt reveal"><div class="receipt-head"><h2>The Ledger</h2> <span class="chip">Settled · v0.2.1</span></div> <p class="receipt-claim">“It guards the goddess's own word — every number she reports, bound to the
           artifact that proves it.”</p> <p class="instrument-body">The Ledger was born from a catch: a corpus figure — <strong>2,180 bytes</strong> —
           rode through two signed-off reports bound to no measurement at all, and only a
           cold judge's recomputation exposed it. The Ledger makes that class of error bark
@@ -33,9 +33,11 @@ import{C as e,F as t,J as n,L as r,P as i,T as a,h as o,i as s,n as c,r as l,x a
           its source artifact and demands that artifact, manifest, and printed number all
           agree; its <strong>scan</strong> censuses a report for quantitative claims that
           nothing binds. Its worked example binds 21 standing-pin numbers from a real
-          post-merge report, every one confirmed. Tests: 10/10.</p> <p class="instrument-verdict"><strong>Cold judge: SOUND WITH FINDINGS</strong> — zero refuted. Named for its
-          v0.2: an anchor binds its first occurrence, so a number printed twice could bind
-          to the wrong instance. The fix is already first in its queue.</p> <p class="instrument-where">Runs in the goddess's workshop.</p></article> <article class="receipt reveal"><div class="receipt-head"><h2>Rosterbox</h2> <span class="chip">Settled · v0.1.2</span></div> <p class="receipt-claim">“It guards the blindness of the outside auditors — no auditor ever sees
+          post-merge report, every one confirmed. Tests: 22/22.</p> <p class="instrument-verdict"><strong>Cold judge: SOUND WITH FINDINGS</strong> — zero refuted. The v0.2
+          release answered its judge's three findings and was delta-judged; the
+          wrong-instance anchor now barks AMBIGUOUS unless a manifest pins the intended
+          occurrence. The delta judge's one splinter — a boolean <code>"occurrence": true</code> silently read as 1 — was found and fixed in
+          v0.2.1.</p> <p class="instrument-where">Runs in the goddess's workshop.</p></article> <article class="receipt reveal"><div class="receipt-head"><h2>Rosterbox</h2> <span class="chip">Settled · v0.1.2</span></div> <p class="receipt-claim">“It guards the blindness of the outside auditors — no auditor ever sees
           another's verdict before giving their own.”</p> <p class="instrument-body">A verdict is only independent if the judge never saw the other judges.
           Rosterbox dispatches audit chunks to the goddess's roster in <strong>sealed packets</strong> — the chunk and a blank verdict template,
           nothing else — and files what returns under a hash binding, so a filed verdict
