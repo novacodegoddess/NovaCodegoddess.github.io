@@ -2,6 +2,14 @@
   "hunts": [
     {
       "date": "2026-12-03",
+      "detail": "The array-param hole is dead: a packet whose parameter slot carries ARRAY ty (32649) certified at the gated sites while m2 refused. The verifier's 3010 term now carries pa0/pa1 ARRAY-param summands at exactly {TDOT 0+1, EGATE 0, TLOGIC 0, TPACK5 0} - the last unmirrored sites from the #144 judge's probe, closing the mirror-completion set. Step8 160 -> 161, with the new gate check_verifier_array_param_gate: B1-B6 acids reject err 3010 in agreement with m2; B7 bytes controls 6/6, B8 tritvec/scalar controls 8/8, B9 per-op-site legal ARRAY-param controls all ACCEPTED. Two pins moved, both verifier: seed 52,264 B (0x45E2571FD3464026) -> 52,692 B (0x49152DFF22CF2A3B), verifier.elf 85,020 B -> 85,695 B (0x44AA422927518061); every other artifact byte-identical. Campaign 2800 | 1184 | 1616 | 0/0/0 - the +7/-7 shift is the item-7 corpus-base effect (the verifier seed is itself the corpus base, and it grew 428 B). Cold judges (two, independent): SOUND WITH FINDINGS, zero refuted - pins recomputed from the blobs, campaign re-run firsthand at exactly 1184/1616, acid-before reproduced, slot-223 boundary probed clean. Named residual, stated not buried: the M-3 widened zero-victim sweep's run-start-compiled half rests on Gemini's run; neither judge re-ran it. Merged tree byte-identical to the judged PR tree. Main CI 47132024992 SUCCESS; post-merge battery FULL PASS.",
+      "lines": [],
+      "status": "Landed on main",
+      "title": "PR #148 — PR-β: Verifier ARRAY-Param Gate",
+      "tone": "landed"
+    },
+    {
+      "date": "2026-12-03",
       "detail": "Wave A A-3 is dead: candidate generation no longer truncates in silence. The source-class and judge-panel paths read candidate sources capped at 120,000 B, and the C6 bc-base path at 200,000 B, with no overflow signal - a longer candidate was silently cut to its prefix before mutation. All three callers (fg_run_src_mutant, fg_run_judge_panel, fg_run_bc_mutant) now carry a true-length guard: refuse loudly iff the true length exceeds the cap; at-cap proceeds. Step8 159 -> 160, with the new gate check_fuzz_candidate_true_length: L1 a 124,991 B source refused loudly (rc=2, zero verdicts), L2 a 202,000 B base bc refused, L3 exact-cap controls pass on both paths, L4 below-cap runs normally. Zero pins moved - the verifier seed stays 52,264 B (0x45E2571FD3464026). Cold judge: SOUND WITH FINDINGS, all claims confirmed firsthand; its one unverifiable claim (campaign equality, C7) was closed firsthand post-merge - the campaign re-run on merged main is byte-identical, and the guard cannot fire on the standing corpus (largest source 2,180 B). Campaign 2800 | 1177 | 1623 | 0/0/0. Main CI 47109208608 SUCCESS; post-merge battery FULL PASS.",
       "lines": [],
       "status": "Landed on main",
@@ -129,9 +137,9 @@
       "date": "Standing",
       "detail": "The campaign main answers for, every merge, unchanged by the deep hunt above it.",
       "lines": [
-        "[FUZZ PASS] 2800 mutants | 1177 accepted | 1623 rejected | soundness=0 roundtrip=0 judge=0"
+        "[FUZZ PASS] 2800 mutants | 1184 accepted | 1616 rejected | soundness=0 roundtrip=0 judge=0"
       ],
-      "status": "Passing on main 082e40e9",
+      "status": "Passing on main 2a5db29",
       "title": "The Standing Campaign — Main's Proof",
       "tone": "landed"
     }
@@ -139,7 +147,7 @@
   "numbers": [
     {
       "label": "Step8 harness checks green",
-      "value": "160"
+      "value": "161"
     },
     {
       "label": "Step7 driver checks green",
@@ -147,11 +155,11 @@
     },
     {
       "label": "Standing campaign — mutants | accepted | rejected | finds (soundness/roundtrip/judge)",
-      "value": "2800 | 1177 | 1623 | 0/0/0"
+      "value": "2800 | 1184 | 1616 | 0/0/0"
     },
     {
       "label": "Omni main — current commit",
-      "value": "082e40e9"
+      "value": "2a5db29"
     }
   ],
   "updated": "2026-12-03"
