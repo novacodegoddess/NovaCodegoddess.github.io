@@ -1,6 +1,14 @@
 {
   "hunts": [
     {
+      "date": "2026-12-03",
+      "detail": "Wave A A-3 is dead: candidate generation no longer truncates in silence. The source-class and judge-panel paths read candidate sources capped at 120,000 B, and the C6 bc-base path at 200,000 B, with no overflow signal - a longer candidate was silently cut to its prefix before mutation. All three callers (fg_run_src_mutant, fg_run_judge_panel, fg_run_bc_mutant) now carry a true-length guard: refuse loudly iff the true length exceeds the cap; at-cap proceeds. Step8 159 -> 160, with the new gate check_fuzz_candidate_true_length: L1 a 124,991 B source refused loudly (rc=2, zero verdicts), L2 a 202,000 B base bc refused, L3 exact-cap controls pass on both paths, L4 below-cap runs normally. Zero pins moved - the verifier seed stays 52,264 B (0x45E2571FD3464026). Cold judge: SOUND WITH FINDINGS, all claims confirmed firsthand; its one unverifiable claim (campaign equality, C7) was closed firsthand post-merge - the campaign re-run on merged main is byte-identical, and the guard cannot fire on the standing corpus (largest source 2,180 B). Campaign 2800 | 1177 | 1623 | 0/0/0. Main CI 47109208608 SUCCESS; post-merge battery FULL PASS.",
+      "lines": [],
+      "status": "Landed on main",
+      "title": "PR #147 — Wave A A-3: Candidate True-Length Guard",
+      "tone": "landed"
+    },
+    {
       "date": "2026-12-02",
       "detail": "The verifier 3010 register-axis mirror is complete: TPACK5 (is_p5 * gm0) + 2-op IGET (is_iget * is_2op * gm0 * gt0, complement form per M-1) now reject in verify_ins_body, closing the hole the #144 judge's own probe found one op outside the gated set. Step8 gate extended L6-L10, count stays 159. Two pins moved, both verifier: seed 51,994 B (0x4136BAA89F06FF5D) -> 52,264 B (0x45E2571FD3464026), verifier.elf 84,606 B -> 85,020 B (0xBA51CC605CA15317); all other artifacts byte-identical. Campaign 2800 | 1177 | 1623 | 0/0/0 - the -5/+5 is the item-7 re-base (the verifier seed is itself the corpus base), verified by the second judge re-running the campaign firsthand with zero victims over both corpora. Cold judges (two, serialized re-runs after a worktree collision both disclosed): SOUND WITH FINDINGS, all code/pin/acid claims confirmed; one wording sub-claim refuted - Gemini's '0 stale pin leftovers tree-wide', since old values persist legitimately in MANIFEST history and historical evidence files while all 8 live pin positions carry the new values. Honest boundary, stated not buried: TPACK5's param-operand/out-of-range am0 components stay unmirrored (pre-existing, named in A-5); array-param rides PR-beta, queued after A-3. Main CI 47026560663 SUCCESS.",
       "lines": [],
@@ -123,7 +131,7 @@
       "lines": [
         "[FUZZ PASS] 2800 mutants | 1177 accepted | 1623 rejected | soundness=0 roundtrip=0 judge=0"
       ],
-      "status": "Passing on main 756c7f44",
+      "status": "Passing on main 082e40e9",
       "title": "The Standing Campaign — Main's Proof",
       "tone": "landed"
     }
@@ -131,7 +139,7 @@
   "numbers": [
     {
       "label": "Step8 harness checks green",
-      "value": "159"
+      "value": "160"
     },
     {
       "label": "Step7 driver checks green",
@@ -143,7 +151,7 @@
     },
     {
       "label": "Omni main — current commit",
-      "value": "756c7f44"
+      "value": "082e40e9"
     }
   ],
   "updated": "2026-12-03"

@@ -1,0 +1,30 @@
+// SSR entry for the prerender build (vite.prerender.config.js bundles
+// this with the components compiled for the server). Renders each page
+// to static HTML and injects it into the client build's dist pages, so
+// the shipped markup is real HTML — readable with no JS, crawlable, and
+// carrying the trophy wall / numbers band fallback content itself.
+import { readFileSync, writeFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { render } from 'svelte/server';
+import Home from './pages/Home.svelte';
+import GalleryPage from './pages/GalleryPage.svelte';
+import Huntress from './pages/Huntress.svelte';
+import Empire from './pages/Empire.svelte';
+
+const pages = [
+  { file: 'index.html', component: Home },
+  { file: 'gallery.html', component: GalleryPage },
+  { file: 'huntress.html', component: Huntress },
+  { file: 'empire.html', component: Empire },
+];
+
+const dist = resolve(process.cwd(), 'dist');
+const marker = '<div id="app"></div>';
+for (const { file, component } of pages) {
+  const { html } = render(component);
+  const path = resolve(dist, file);
+  const doc = readFileSync(path, 'utf8');
+  if (!doc.includes(marker)) throw new Error(`mount marker missing in dist/${file}`);
+  writeFileSync(path, doc.replace(marker, `<div id="app">${html}</div>`));
+  console.log(`prerendered dist/${file} (+${html.length} bytes of markup)`);
+}
