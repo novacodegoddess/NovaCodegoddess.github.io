@@ -2,6 +2,14 @@
   "hunts": [
     {
       "date": "2026-12-03",
+      "detail": "Wave A A-4 is dead: the decompiler's fn-record roll-up claimed RECONSTRUCTED (exact) for function records it had not earned - a record whose signature carries a kind=4 literal ty, or whose kind=3 cap_mask has bits >=10 set, still came out exact. Both defects now downgrade the reconstruction to APPROXIMATE instead of certifying it exact. Step8 162 -> 163, with the new gate check_decompile_fnrecord_exactness standing watch over the fn-record class. Zero pins moved. Campaign 2800 | 1184 | 1616 | 0/0/0, unchanged. Cold judge: SOUND WITH FINDINGS. Merged tree byte-identical to the judged PR tree. Post-merge battery FULL PASS.",
+      "lines": [],
+      "status": "Landed on main",
+      "title": "PR #150 — Wave A A-4: Decompiler Fn-Record Exactness",
+      "tone": "landed"
+    },
+    {
+      "date": "2026-12-03",
       "detail": "Find 2 is dead: the decompiler claimed RECONSTRUCTED (exact) for op-6 (0x7F06) packets carrying a non-canonical ty - a reconstruction it had not earned. dc_can_rhs now binds want_ty 32641 (0x7F81) for op 32518 (MOV) only; every other ty routes to [LITERAL_OP] + APPROXIMATE. Step8 161 -> 162, with the new gate check_decompile_op6_canonical_ty: L1 the acid found instance (0x7F83) emits APPROXIMATE + [LITERAL_OP; L2 class-wide sweep over all 127 non-canonical ty tokens 0x7F80..0x7FFF \\ {0x7F81} (incl. 0x7F83, 0x7F86) yields 0/127 false RECONSTRUCTED (exact), against 7/127 pre-fix; L3 controls hold (base and canonical op-6 0x7F81 remain RECONSTRUCTED (exact) with byte-identical roundtrips); L4 mirror control (TNOT + 0x7F81) stays APPROXIMATE; L5 base and L1 mutant produce identical m4.elf states. Zero pins moved - the verifier seed stays 52,692 B (0x49152DFF22CF2A3B), the m2 seed 108,198 B (0x10D9A26081B9D940), spot-recomputed from the merged tree. Campaign 2800 | 1184 | 1616 | 0/0/0, unchanged - the PR touches no corpus artifact. Cold judge: SOUND WITH FINDINGS, zero refuted (claims 1-6 + 8 confirmed firsthand; A4 stronger than claimed - full decompile outputs byte-identical on all 9 modules). Named honestly, not buried: the judge's campaign leg was UNVERIFIABLE from its session - its one attempt was lane-contaminated and discarded in full - and was closed firsthand in a clear lane before merging, the campaign re-run on the PR tree at exactly 1184/1616; and the gate's L2 printf construction was corrected mid-development, disclosed in neither the PR body nor the evidence file (harmless - the committed gate is correct and its acid evidence was regenerated and reproduced by the judge - and it stands as a note for future evidence files). Merged tree byte-identical to the judged PR tree. Main CI 47150010541 SUCCESS; post-merge battery FULL PASS.",
       "lines": [],
       "status": "Landed on main",
@@ -147,7 +155,7 @@
       "lines": [
         "[FUZZ PASS] 2800 mutants | 1184 accepted | 1616 rejected | soundness=0 roundtrip=0 judge=0"
       ],
-      "status": "Passing on main 192364f",
+      "status": "Passing on main fd8f33d",
       "title": "The Standing Campaign — Main's Proof",
       "tone": "landed"
     }
@@ -155,7 +163,7 @@
   "numbers": [
     {
       "label": "Step8 harness checks green",
-      "value": "162"
+      "value": "163"
     },
     {
       "label": "Step7 driver checks green",
@@ -167,7 +175,7 @@
     },
     {
       "label": "Omni main — current commit",
-      "value": "192364f"
+      "value": "fd8f33d"
     }
   ],
   "updated": "2026-12-03"
