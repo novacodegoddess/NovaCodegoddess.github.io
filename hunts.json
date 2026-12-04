@@ -2,6 +2,30 @@
   "hunts": [
     {
       "date": "2026-12-03",
+      "detail": "W2-B is dead: a RET packet's operands walked out of the verifier unchecked past operand 0 - a tainted or already-moved value could ride a return out of a function the verifier had certified clean. handle_ret now validates every RET operand under the same read discipline as handle_dest: @ENG or taint rejects with err 1001, a slot in any state outside {1,2} rejects with err 1005, plain immediates pass clean - and the loop sits after operand 0's move-out, so the aliased packet RET buf, buf, len reads the moved state and rejects 1005 (Amendment R-1). The verifier stays 121 functions; no new helpers, no new error codes. Step8 164 -> 165, with the new gate check_verifier_ret_operand_taint standing watch: legs L1-L7 plus the L12 aliased packet, controls L8-L11. Two pins moved, both verifier: seed 53,368 B (0xD895455EF59D5172) -> 53,928 B (0x4193AA4F68DCDA9B), verifier.elf 86,541 B -> 87,336 B (0xD7D59FEB6C4FBF07); m2 and every downstream artifact byte-identical. Campaign 2800 | 1164 | 1636 | 0/0/0 - the shift ablated exactly by the judge, two-way cross-validated: corpus effect +7, semantics effect -3 (the new discipline rejecting three real seed mutants - tightening, not noise), interaction 0. Cold judge: SOUND WITH FINDINGS, 9/10 claims confirmed outright and the tenth confirmed with its attribution corrected, 0 refuted, 0 unverifiable, all firsthand - its own probes closed the class beyond the gate legs (nops=0 rejects 2012; a tainted operand 3 and an @ENG operand 4 both reject 1001; an alias at operand 2 rejects 1005, generalizing past L12; a 21-operand clean RET accepts). Named honestly, not buried: finding F-2 - the {1,2} read-discipline arithmetic is hand-duplicated in at least three places in verifier_engine.omni, the #152 F-1 pattern one level down; single-sourcing is slotted with the F-1 derivation follow-up behind the W2 trio. Merged tree byte-identical to the judged PR tree. Post-merge battery FULL PASS.",
+      "lines": [],
+      "status": "Landed on main",
+      "title": "PR #153 — W2-B: Verifier RET Operand Taint",
+      "tone": "landed"
+    },
+    {
+      "date": "2026-12-03",
+      "detail": "W2-A is dead: the verifier accepted SYSCALL packets whose operand counts were wrong for their kind - calls it certified that no honest lowering could mean. SYSCALL now validates per-kind exact arity (err 2012, with the bit-16 immediate-p0 term), and m2's sys_unb carries the same table as defense-in-depth. Step8 163 -> 164, with the new gate check_verifier_syscall_arity standing watch. Four pins moved: verifier seed 52,692 B (0x49152DFF22CF2A3B) -> 53,368 B (0xD895455EF59D5172), verifier.elf 85,695 B (0x44AA422927518061) -> 86,541 B (0x35932C99EBE87534), m2 seed 108,622 B (0x958E9C5282DA0CBF), m2.elf 157,772 B (0xEA182013098D5F6D); zero downstream ELF movement. Campaign 2800 | 1160 | 1640 | 0/0/0 - the -24/+24 shift ablated exactly by a second independent judge pass: 11 flips from the corpus base change (the verifier seed grew 120 -> 121 functions, and it is itself corpus item 7) plus 13 from the tighter SYSCALL rejections. Cold judge: SOUND WITH FINDINGS, 0 refuted; full battery re-run fresh on the judged tree (step7 70/0, step8 164/0). Named honestly, not buried: finding F-1 - the per-kind arity table is hand-maintained in three places (verifier sys_req, m2 sys_unb, the gate's own spec) plus a fourth implicit copy in m2m_emit_syscall, NOT derived from the ISA table; the constants are verified correct today, the mechanism is a doctrine violation, and the derivation follow-up is owed behind the W2 trio. Merged tree byte-identical to the judged PR tree. Main CI 47220644228 SUCCESS; post-merge battery FULL PASS.",
+      "lines": [],
+      "status": "Landed on main",
+      "title": "PR #152 — W2-A: Verifier SYSCALL Exact Arity",
+      "tone": "landed"
+    },
+    {
+      "date": "2026-12-03",
+      "detail": "Wave A A-5 is closed: the P-WRD word-boundary observation - the one Wave A find that classified as an EXPLAINED ARTIFACT rather than a defect - is now pinned by a permanent boundary gate in step8, so the explained behavior at the boundary is watched forever and any future drift screams instead of passing silently. An artifact closed with a gate is a closed question, not an open one. Step8 stays 163 - the gate extends the harness, no check count change. Zero pins moved. Main CI 47207974366 SUCCESS.",
+      "lines": [],
+      "status": "Landed on main",
+      "title": "PR #151 — Wave A A-5: P-WRD Boundary Gate",
+      "tone": "landed"
+    },
+    {
+      "date": "2026-12-03",
       "detail": "Wave A A-4 is dead: the decompiler's fn-record roll-up claimed RECONSTRUCTED (exact) for function records it had not earned - a record whose signature carries a kind=4 literal ty, or whose kind=3 cap_mask has bits >=10 set, still came out exact. Both defects now downgrade the reconstruction to APPROXIMATE instead of certifying it exact. Step8 162 -> 163, with the new gate check_decompile_fnrecord_exactness standing watch over the fn-record class. Zero pins moved. Campaign 2800 | 1184 | 1616 | 0/0/0, unchanged. Cold judge: SOUND WITH FINDINGS. Merged tree byte-identical to the judged PR tree. Post-merge battery FULL PASS.",
       "lines": [],
       "status": "Landed on main",
@@ -155,7 +179,7 @@
       "lines": [
         "[FUZZ PASS] 2800 mutants | 1184 accepted | 1616 rejected | soundness=0 roundtrip=0 judge=0"
       ],
-      "status": "Passing on main fd8f33d",
+      "status": "Passing on main b64f87a",
       "title": "The Standing Campaign — Main's Proof",
       "tone": "landed"
     }
@@ -163,7 +187,7 @@
   "numbers": [
     {
       "label": "Step8 harness checks green",
-      "value": "163"
+      "value": "165"
     },
     {
       "label": "Step7 driver checks green",
@@ -175,7 +199,7 @@
     },
     {
       "label": "Omni main — current commit",
-      "value": "fd8f33d"
+      "value": "b64f87a"
     }
   ],
   "updated": "2026-12-03"
