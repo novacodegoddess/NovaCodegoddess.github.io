@@ -1,4 +1,4 @@
-import{C as e,F as t,J as n,L as r,P as i,T as a,h as o,i as s,n as c,r as l,x as u}from"./reveal-B9LTkraw.js";var d=a(`<!> <header class="page-head"><div class="wrap"><div class="rule"></div> <h1>The <span class="thin shimmer">Instruments</span></h1> <p>Behind every verdict the brokerage hands down stands a bench of instruments —
+import{C as e,F as t,J as n,L as r,P as i,T as a,h as o,i as s,n as c,r as l,x as u}from"./reveal-Cm4-8XcQ.js";var d=a(`<!> <header class="page-head"><div class="wrap"><div class="rule"></div> <h1>The <span class="thin shimmer">Instruments</span></h1> <p>Behind every verdict the brokerage hands down stands a bench of instruments —
       tools the goddess built for her own hunts and then hunted herself, under the same
       cold-judge protocol she sells. These are the instruments behind the brokerage's
       verdicts: the same discipline, turned inward. Each panel carries its judge's

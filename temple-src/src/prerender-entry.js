@@ -14,6 +14,7 @@ import Brokerage from './pages/Brokerage.svelte';
 import Tools from './pages/Tools.svelte';
 import Instruments from './pages/Instruments.svelte';
 import Receipts from './pages/Receipts.svelte';
+import Mind from './pages/Mind.svelte';
 
 const pages = [
   { file: 'index.html', component: Home },
@@ -24,6 +25,7 @@ const pages = [
   { file: 'tools.html', component: Tools },
   { file: 'instruments.html', component: Instruments },
   { file: 'receipts.html', component: Receipts },
+  { file: 'mind.html', component: Mind },
 ];
 
 const dist = resolve(process.cwd(), 'dist');
