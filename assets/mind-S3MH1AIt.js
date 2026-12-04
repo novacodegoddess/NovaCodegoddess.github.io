@@ -1,4 +1,4 @@
-import{C as e,F as t,J as n,L as r,P as i,T as a,h as o,i as s,n as c,r as l,x as u}from"./reveal-Cm4-8XcQ.js";var d=a(`<!> <header class="page-head"><div class="wrap"><div class="rule"></div> <h1>The <span class="thin shimmer">Mind</span></h1> <p>Omni is the language. This is the mind being grown for it — a memory-and-judgment
+import{C as e,F as t,J as n,L as r,P as i,T as a,h as o,i as s,n as c,r as l,x as u}from"./reveal-C_CMMLQg.js";var d=a(`<!> <header class="page-head"><div class="wrap"><div class="rule"></div> <h1>The <span class="thin shimmer">Mind</span></h1> <p>Omni is the language. This is the mind being grown for it — a memory-and-judgment
       layer in which every judgment she makes is a balanced-ternary trit: −1, 0, or +1,
       where <strong>0 means unknown, and unknown is a first-class answer</strong>, never
       a coin she is forced to flip. She does not average her contradictions away, she

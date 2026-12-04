@@ -15,6 +15,8 @@ import Tools from './pages/Tools.svelte';
 import Instruments from './pages/Instruments.svelte';
 import Receipts from './pages/Receipts.svelte';
 import Mind from './pages/Mind.svelte';
+import Garden from './pages/Garden.svelte';
+import Oracle from './pages/Oracle.svelte';
 
 const pages = [
   { file: 'index.html', component: Home },
@@ -26,6 +28,8 @@ const pages = [
   { file: 'instruments.html', component: Instruments },
   { file: 'receipts.html', component: Receipts },
   { file: 'mind.html', component: Mind },
+  { file: 'oracle.html', component: Oracle },
+  { file: 'garden.html', component: Garden },
 ];
 
 const dist = resolve(process.cwd(), 'dist');

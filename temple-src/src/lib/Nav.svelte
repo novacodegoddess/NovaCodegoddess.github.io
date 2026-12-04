@@ -1,5 +1,5 @@
 <script>
-  // Site nav — one component for all nine pages. The top bar carries
+  // Site nav — one component for all ten pages. The top bar carries
   // the brand and the menu trigger; the primary navigation is the
   // slide-out drawer (gold on black, like the lightbox): it slides in
   // with staggered link reveals, closes on backdrop click, Esc, and
@@ -16,6 +16,8 @@
     { id: 'tools', href: 'tools.html', label: 'Tools' },
     { id: 'instruments', href: 'instruments.html', label: 'Instruments' },
     { id: 'mind', href: 'mind.html', label: 'The Mind' },
+    { id: 'oracle', href: 'oracle.html', label: 'The Oracle' },
+    { id: 'garden', href: 'garden.html', label: 'Circuit Garden' },
     { id: 'receipts', href: 'receipts.html', label: 'Receipts' },
   ];
 
