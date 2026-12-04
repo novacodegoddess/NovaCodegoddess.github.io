@@ -2,6 +2,14 @@
   "hunts": [
     {
       "date": "2026-12-04",
+      "detail": "F2-A is dead: the decompiler's exactness roll-up claimed RECONSTRUCTED (exact) over words it had never accounted for - the F2 family's heart, found by the Wave C ambush and the 100k sweep. M1: verifier-accepted tc words were silently normalized away in the rendering, so recompilation substituted the default tc 0x7FC0 under an exact claim (47 cases across fn-record param tc and body-packet tc). M3: TMAJ mutated to TLOGIC rendered tlogic(p0, p1, p2), a 3-argument form M3 cannot compile, again under an exact claim - the first concrete failing witness for the registered D7d live drift. The surgery was roll-up completeness, not a patch at each site: every word is now either rendered or the reconstruction downgrades from exact, and the decompiler's arity agreement is derived from the ISA table rather than hand-matched per op. Step8 166 -> 167, with the new roll-up gate standing watch; the 3 void-param cases ride it as expected-failing tripwire controls until the F2-B verifier fix converts them. Zero pins moved. Campaign 2800 | 1164 | 1636 | 0/0/0, unchanged. Cold judge: SOUND WITH FINDINGS, 20/20 claims confirmed. Merged as main b36c9c0 under the standing authorization - judge sound, battery green, pins as expected, so no tap was needed.",
+      "lines": [],
+      "status": "Landed on main",
+      "title": "PR #155 — F2-A: Decompiler Roll-Up Completeness",
+      "tone": "landed"
+    },
+    {
+      "date": "2026-12-04",
       "detail": "W2-C is dead: the driver once loaded bytecode on routes that skipped verification, and a failed compile could leave debris at the output path. Verify-on-load is now unconditional across compile-elf, run, and link-elf, and Decision C4 stands at full strength: on any failure the requested output path is never created, and an existing file there is left byte-untouched. Step8 165 -> 166, with the new W2-C gate standing watch. One pin moved: omnic_pure.elf 86,049 B (0x99CAF8706F75703F) -> 90,212 B (0x6FC3E7F8FBD43EB7), self-compile fixed point 0-byte diff; zero_rust PASS; step7 70/0. Two pre-existing step8 checks whose assertions contradicted C4 were amended inside this PR under the Option A ruling - check_m3_length_ceiling and the Audit 7 / P4 i64 a7f1_reject now assert rejection plus no-dirty-output, with the sentinel assertion moved to probing m3.elf directly on the widened input. Campaign 2800 | 1164 | 1636 | 0/0/0. Merged as main 902f414 on Caleb's pre-verdict override - the merge preceded the verdict on his explicit call, stated openly, not a new rule - and the cold judge's pass stands as the post-merge verification of record: SOUND WITH FINDINGS, 19/20 claims confirmed firsthand; merged tree byte-identical to the branch tree. The Wave G hand-off is closed in the same pass: compile-elf's 0-byte file left at the output path on failure (293/293 pre-fix) is confirmed fixed under C4.",
       "lines": [],
       "status": "Landed on main",
@@ -187,7 +195,7 @@
       "lines": [
         "[FUZZ PASS] 2800 mutants | 1164 accepted | 1636 rejected | soundness=0 roundtrip=0 judge=0"
       ],
-      "status": "Passing on main 902f414",
+      "status": "Passing on main b36c9c0",
       "title": "The Standing Campaign — Main's Proof",
       "tone": "landed"
     }
@@ -195,7 +203,7 @@
   "numbers": [
     {
       "label": "Step8 harness checks green",
-      "value": "166"
+      "value": "167"
     },
     {
       "label": "Step7 driver checks green",
@@ -207,7 +215,7 @@
     },
     {
       "label": "Omni main — current commit",
-      "value": "902f414"
+      "value": "b36c9c0"
     }
   ],
   "updated": "2026-12-04"
