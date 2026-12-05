@@ -2,6 +2,14 @@
   "hunts": [
     {
       "date": "2026-12-04",
+      "detail": "F1-PR1 is dead: the decompiler's surface_nops hand-list - the hand-maintained table of which ops carry a surface operand count - is retired. In its place stands a zero-pin mirror in pure/isa/fixed_ty.omni, bound by a permanent live-M3 compile-probe gate: the mirror is not trusted, it is proven, continuously, against the live compiler. The cold judge proved both acid directions sensitive - corrupt the mirror or drift the compiler and the gate screams. Zero pins moved. Step8 168 -> 169, with the new probe gate standing watch. Campaign 2800 | 1169 | 1631 | 0/0/0, identical. Cold judge: SOUND WITH FINDINGS, 9/9 claims confirmed. Merged as main e1e35955886e2c6b35c91d42db9c04949b70c170 under the standing authorization - judge sound, battery green, pins as expected, so no tap was needed. Post-merge CI run 47458817227 SUCCESS.",
+      "lines": [],
+      "status": "Landed on main",
+      "title": "PR #158 — F1-PR1: Decompiler Surface-Nops Mirror",
+      "tone": "landed"
+    },
+    {
+      "date": "2026-12-04",
       "detail": "F2-B is dead, and with it the F2 family: the verifier accepted TY_VOID (32640) in parameter position at all three slots of seed6_clamp.bc, so a function could be certified carrying a void-typed parameter that no honest lowering could mean - verified did not imply compilable. apply_params now rejects is_eq(ty, 32640) with error 2012 at the exact param ty word offset, mirroring the dest-side void check, and the three M2 void-param tripwire controls that rode the F2-A gate as expected-failing controls are converted to verifier-rejection pass legs in the same PR. Step8 167 -> 168, with the new gate check_verifier_void_param_rejection standing watch. Verifier pins moved, verifier only: seed 53,928 B -> 54,018 B; verifier.elf 87,336 B -> 87,457 B; the TCB citation set updated values-only alongside. Campaign 2800 | 1169 | 1631 | 0/0/0 - the +5/-5 delta ablated exactly: a population effect on the grown verifier base (the verifier seed is itself corpus item 7), with zero verifier-attributable flips. Cold judge: SOUND WITH FINDINGS, 15/15 claims confirmed. Merged as main 803a5ae4223f51f8de19e5da3d5b5bf1affaf0f7 under the standing authorization - judge sound, battery green, pins as expected, so no tap was needed.",
       "lines": [],
       "status": "Landed on main",
@@ -203,7 +211,7 @@
       "lines": [
         "[FUZZ PASS] 2800 mutants | 1169 accepted | 1631 rejected | soundness=0 roundtrip=0 judge=0"
       ],
-      "status": "Passing on main 803a5ae",
+      "status": "Passing on main e1e3595",
       "title": "The Standing Campaign — Main's Proof",
       "tone": "landed"
     }
@@ -211,7 +219,7 @@
   "numbers": [
     {
       "label": "Step8 harness checks green",
-      "value": "168"
+      "value": "169"
     },
     {
       "label": "Step7 driver checks green",
@@ -223,7 +231,7 @@
     },
     {
       "label": "Omni main — current commit",
-      "value": "803a5ae"
+      "value": "e1e3595"
     }
   ],
   "updated": "2026-12-04"
