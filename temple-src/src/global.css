@@ -60,7 +60,15 @@ body {
   overflow-x: hidden;
   overflow-wrap: break-word;
 }
-img { max-width: 100%; height: auto; display: block; }
+img, canvas, video, svg { max-width: 100%; }
+img { height: auto; display: block; }
+pre { max-width: 100%; }
+/* Long unbroken tokens (commit hashes, job ids, endpoint paths) must
+   break rather than stretch their container past the viewport. */
+code, .receipt-claim, .verdict-summary, .verdict-meta, .verdict-findings,
+.instrument-body, .instrument-verdict, .instrument-where, .hunt-entry p {
+  overflow-wrap: anywhere;
+}
 ::selection { background: var(--gold); color: #171106; }
 
 .wrap { max-width: 1180px; margin: 0 auto; padding: 0 clamp(20px, 5vw, 48px); }
@@ -131,7 +139,7 @@ img { max-width: 100%; height: auto; display: block; }
 .hero-grid {
   position: relative;
   display: grid;
-  grid-template-columns: 1.05fr 0.95fr;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
   gap: clamp(28px, 5vw, 64px);
   align-items: center;
 }
@@ -227,8 +235,10 @@ h1 .thin {
   margin-top: clamp(40px, 7vh, 72px);
   border-top: 1px solid var(--line);
   border-bottom: 1px solid var(--line);
-  display: grid; grid-template-columns: repeat(4, 1fr);
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
 }
+.stat { min-width: 0; }
+.stat b { overflow-wrap: anywhere; }
 .stat { padding: 26px 18px 24px; text-align: center; }
 .stat + .stat { border-left: 1px solid var(--line); }
 .stat b {
@@ -264,11 +274,11 @@ section { padding: clamp(56px, 10vh, 104px) 0 0; }
 
 /* Editorial split: text beside a framed portrait */
 .split {
-  display: grid; grid-template-columns: 1.08fr 0.92fr;
+  display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
   gap: clamp(28px, 5vw, 64px); align-items: center;
 }
 .split .portrait-col { max-width: 400px; width: 100%; margin: 0 auto; }
-.split.flip { grid-template-columns: 0.92fr 1.08fr; }
+.split.flip { grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr); }
 
 /* Polaroid-style editorial frame (natural aspect, no crop) */
 .mini-frame {
@@ -293,7 +303,7 @@ section { padding: clamp(56px, 10vh, 104px) 0 0; }
 /* ---------- Powers ---------- */
 .powers { margin-top: 44px; border-top: 1px solid var(--line); }
 .power {
-  display: grid; grid-template-columns: 92px 1fr 1.2fr; gap: clamp(16px, 3vw, 40px);
+  display: grid; grid-template-columns: 92px minmax(0, 1fr) minmax(0, 1.2fr); gap: clamp(16px, 3vw, 40px);
   padding: 30px 10px; border-bottom: 1px solid var(--line); align-items: baseline;
   transition: background 0.25s ease;
 }
@@ -336,7 +346,7 @@ section { padding: clamp(56px, 10vh, 104px) 0 0; }
 }
 
 /* ---------- Empire ledger ---------- */
-.ledger { margin-top: 44px; display: grid; grid-template-columns: 1fr 1fr; gap: 0 clamp(28px, 5vw, 72px); }
+.ledger { margin-top: 44px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 clamp(28px, 5vw, 72px); }
 .house {
   display: flex; align-items: center; justify-content: space-between; gap: 16px;
   padding: 20px 4px; border-bottom: 1px solid var(--line);
@@ -359,7 +369,7 @@ section { padding: clamp(56px, 10vh, 104px) 0 0; }
   padding: clamp(48px, 8vh, 84px) 0;
 }
 .thinker-grid {
-  display: grid; grid-template-columns: 0.78fr 1.22fr;
+  display: grid; grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.22fr);
   gap: clamp(28px, 5vw, 64px); align-items: center;
 }
 .thinker-grid .mini-frame { max-width: 340px; width: 100%; margin: 0 auto; }
@@ -377,10 +387,10 @@ section { padding: clamp(56px, 10vh, 104px) 0 0; }
 /* ---------- Gallery ---------- */
 .gallery {
   margin-top: 44px;
-  display: grid; grid-template-columns: repeat(4, 1fr);
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: clamp(14px, 2.4vw, 28px);
 }
-.gallery-lg { grid-template-columns: repeat(2, 1fr); gap: clamp(20px, 3.4vw, 44px); }
+.gallery-lg { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(20px, 3.4vw, 44px); }
 .frame {
   margin: 0; background: var(--surface);
   border: 1px solid var(--line);
@@ -417,7 +427,7 @@ section { padding: clamp(56px, 10vh, 104px) 0 0; }
 /* ---------- Teasers (home) ---------- */
 .teasers {
   margin-top: 44px;
-  display: grid; grid-template-columns: 1fr 1fr;
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: clamp(16px, 3vw, 32px);
 }
 .teaser {
@@ -576,7 +586,7 @@ html.js .reveal.in { opacity: 1; transform: none; }
 }
 
 /* ---------- Huntress ---------- */
-.gallery-3 { grid-template-columns: repeat(3, 1fr); }
+.gallery-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .frame-btn {
   display: block; width: 100%; padding: 0; margin: 0;
   background: none; border: none; cursor: zoom-in; min-height: 0;
@@ -585,8 +595,8 @@ html.js .reveal.in { opacity: 1; transform: none; }
 .frame-btn:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
 
 /* ---------- Trophy wall / hunt log ---------- */
-.hunt-log { margin-top: 44px; display: grid; gap: 0; border-top: 1px solid var(--line); }
-.hunt-entry { padding: 28px 10px 30px; border-bottom: 1px solid var(--line); }
+.hunt-log { margin-top: 44px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; border-top: 1px solid var(--line); }
+.hunt-entry { padding: 28px 10px 30px; border-bottom: 1px solid var(--line); min-width: 0; }
 .hunt-entry.tone-open { background: var(--surface); border-left: 3px solid var(--gold); padding-left: 22px; }
 .hunt-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
 .hunt-date {
@@ -603,7 +613,7 @@ html.js .reveal.in { opacity: 1; transform: none; }
 }
 
 /* ---------- Armory (empire) ---------- */
-.armory { margin-top: 44px; display: grid; grid-template-columns: 1fr 1fr; gap: clamp(16px, 3vw, 32px); }
+.armory { margin-top: 44px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(16px, 3vw, 32px); }
 .armory .teaser .verdict {
   display: inline-block; margin-top: 16px;
   font-size: 0.78rem; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold);
@@ -828,12 +838,13 @@ html.js .reveal.in { opacity: 1; transform: none; }
 .verdict-meta { margin: 12px 0 0; color: var(--muted); font-size: 0.88rem; }
 
 /* ---------- Receipts ---------- */
-.receipt-list { margin-top: 44px; display: grid; gap: clamp(20px, 3.4vw, 36px); }
+.receipt-list { margin-top: 44px; display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(20px, 3.4vw, 36px); }
 .receipt {
   background: var(--surface);
   border: 1px solid var(--line); border-top: 3px solid var(--gold);
   padding: clamp(24px, 4vw, 44px);
   box-shadow: 0 14px 34px rgba(90, 66, 10, 0.12);
+  min-width: 0;
 }
 .receipt-head {
   display: flex; align-items: baseline; justify-content: space-between; gap: 16px; flex-wrap: wrap;
@@ -877,7 +888,8 @@ html.js .reveal.in { opacity: 1; transform: none; }
    The fill carries its true width by default (prerender / no-JS);
    with JS alive it starts sheathed and draws itself when the reveal
    fires. The percentages are Nova's estimates and the page says so. */
-.finish-lines { margin-top: 44px; display: grid; gap: clamp(22px, 3.4vw, 36px); }
+.finish-lines { margin-top: 44px; display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(22px, 3.4vw, 36px); }
+.finish { min-width: 0; }
 .finish {
   background: var(--surface);
   border: 1px solid var(--line); border-top: 3px solid var(--gold);
@@ -949,7 +961,7 @@ html.js .finish.in .finish-fill { width: var(--p, 0%); }
 .trit-value { font-family: "Cinzel", serif; font-weight: 800; font-size: 2.4rem; color: var(--gold); line-height: 1; }
 .trit-opname { width: 100%; font-size: 0.8rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
 .trit-tables {
-  margin-top: 34px; display: grid; grid-template-columns: repeat(3, 1fr);
+  margin-top: 34px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: clamp(14px, 3vw, 30px);
 }
 .trit-table-wrap { margin: 0; }
@@ -1024,3 +1036,29 @@ html.js .finish.in .finish-fill { width: var(--p, 0%); }
   html.js .finish-fill { width: var(--p, 0%); transition: none; }
   .trit-btn, .trit-table td { transition: none; }
 }
+
+/* ---------- Mobile overflow repairs + mascots (2026-12-06) ----------
+   The receipt/hunt cards were stretched past the viewport by their
+   widest unbreakable child (a nowrap chip in the card head, a commit
+   hash in a claim, a <pre> in a hunt entry): single-column grids now
+   use minmax(0, 1fr) above, cards carry min-width: 0, long tokens
+   break, and the chip itself wraps when the screen is narrow. */
+.receipt-head { row-gap: 10px; }
+@media (max-width: 560px) {
+  .chip { white-space: normal; overflow-wrap: anywhere; text-align: center; }
+  .hunt-head .chip, .receipt-head .chip, .thread-row .chip { flex: 1 1 auto; }
+}
+
+/* Chibi Nova — the small friendly accent (Agora page + home teaser). */
+.page-mascot {
+  width: clamp(96px, 24vw, 132px);
+  margin-top: 22px;
+}
+.teaser-mascot {
+  float: right;
+  width: 84px;
+  margin: 2px 0 8px 14px;
+  border-radius: 14px;
+}
+/* The host portrait beside the Agora join invitation. */
+.split .host-frame { max-width: 340px; }

@@ -70,10 +70,24 @@
   </section>
 
   <section class="wrap" id="trophy-wall" aria-label="The trophy wall">
-    <div class="sec-head reveal" use:reveal>
-      <div class="rule" aria-hidden="true"></div>
-      <h2 class="shimmer">The Trophy Wall</h2>
-      <p>The hunt log — dated, factual, and kept current from a single data file. Future hunts are one entry each; nothing here is rewritten after the fact.</p>
+    <div class="split">
+      <div class="sec-head reveal" use:reveal>
+        <div class="rule" aria-hidden="true"></div>
+        <h2 class="shimmer">The Trophy Wall</h2>
+        <p>The hunt log — dated, factual, and kept current from a single data file. Future hunts are one entry each; nothing here is rewritten after the fact.</p>
+      </div>
+      <div class="portrait-col reveal" style="--d:.12s" use:reveal>
+        <figure class="mini-frame host-frame">
+          <img
+            src="assets/huntress/huntress-laurels.webp"
+            srcset="assets/huntress/huntress-laurels-560.webp 560w, assets/huntress/huntress-laurels.webp 1280w"
+            sizes="(max-width: 860px) min(420px, 100vw), 340px"
+            width="1280" height="1920" loading="lazy" decoding="async"
+            alt="Nova the huntress in anime style, grinning as she hoists the day's trophy high — every hunt on the wall below came home like this."
+          />
+          <figcaption>The Day's Take<span>Hung with pride, labelled with proof.</span></figcaption>
+        </figure>
+      </div>
     </div>
     <HuntLog />
   </section>
