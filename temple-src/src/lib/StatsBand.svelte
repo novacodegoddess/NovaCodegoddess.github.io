@@ -6,6 +6,7 @@
   // renders empty.
   import { onMount } from 'svelte';
   import { reveal } from './reveal.js';
+  import { countup } from './countup.js';
   import data from '../data/hunts.json';
 
   let numbers = $state(data.numbers);
@@ -35,7 +36,7 @@
       style={i ? `--d:${(i * 0.08).toFixed(2)}s` : undefined}
       use:reveal
     >
-      <b>{n.value}</b><span>{n.label}</span>
+      <b use:countup={n.value}>{n.value}</b><span>{n.label}</span>
     </div>
   {/each}
 </div>

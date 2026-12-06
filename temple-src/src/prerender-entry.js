@@ -17,6 +17,10 @@ import Receipts from './pages/Receipts.svelte';
 import Mind from './pages/Mind.svelte';
 import Garden from './pages/Garden.svelte';
 import Oracle from './pages/Oracle.svelte';
+import Omni from './pages/Omni.svelte';
+import Agora from './pages/Agora.svelte';
+import Senses from './pages/Senses.svelte';
+import Eve from './pages/Eve.svelte';
 
 const pages = [
   { file: 'index.html', component: Home },
@@ -30,6 +34,10 @@ const pages = [
   { file: 'mind.html', component: Mind },
   { file: 'oracle.html', component: Oracle },
   { file: 'garden.html', component: Garden },
+  { file: 'omni.html', component: Omni },
+  { file: 'agora.html', component: Agora },
+  { file: 'senses.html', component: Senses },
+  { file: 'eve.html', component: Eve },
 ];
 
 const dist = resolve(process.cwd(), 'dist');

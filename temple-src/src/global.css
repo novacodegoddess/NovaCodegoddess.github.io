@@ -869,3 +869,158 @@ html.js .reveal.in { opacity: 1; transform: none; }
   .drawer-links a, .menu-btn, .drawer-close { transition: none; }
   .pulse-dot { animation: none; }
 }
+
+/* ---------- Constellation hero canvas ---------- */
+#constellation { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+
+/* ---------- Finish lines (Omni page) ----------
+   The fill carries its true width by default (prerender / no-JS);
+   with JS alive it starts sheathed and draws itself when the reveal
+   fires. The percentages are Nova's estimates and the page says so. */
+.finish-lines { margin-top: 44px; display: grid; gap: clamp(22px, 3.4vw, 36px); }
+.finish {
+  background: var(--surface);
+  border: 1px solid var(--line); border-top: 3px solid var(--gold);
+  padding: clamp(24px, 4vw, 40px);
+  box-shadow: 0 14px 34px rgba(90, 66, 10, 0.12);
+}
+.finish-head {
+  display: flex; align-items: baseline; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+}
+.finish-head h3 {
+  font-family: "Cinzel", serif; font-weight: 700;
+  font-size: clamp(1.25rem, 2.8vw, 1.65rem); line-height: 1.2; margin: 0;
+}
+.finish-head b {
+  font-family: "Cinzel", serif; font-weight: 700;
+  font-size: clamp(1.5rem, 3.4vw, 2.2rem); color: var(--gold); line-height: 1;
+}
+.finish-track {
+  margin-top: 18px; height: 10px;
+  background: var(--bg-deep); border: 1px solid var(--line);
+}
+.finish-fill {
+  height: 100%; width: var(--p, 0%);
+  background: linear-gradient(90deg, var(--gold), var(--gold-bright));
+  box-shadow: 0 0 14px rgba(185, 140, 20, 0.35);
+}
+html.js .finish-fill { width: 0; transition: width 1.5s cubic-bezier(0.22, 0.9, 0.3, 1) 0.2s; }
+html.js .finish.in .finish-fill { width: var(--p, 0%); }
+.finish p { margin: 16px 0 0; color: var(--ink-soft); max-width: 62rem; }
+.finish p strong { color: var(--ink); font-weight: 500; }
+.finish .remaining { margin-top: 12px; font-size: 0.95rem; color: var(--muted); }
+.finish .remaining b {
+  display: block; margin-bottom: 4px;
+  font-family: "Jost", sans-serif; font-size: 0.74rem; font-weight: 600;
+  letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold);
+}
+
+/* ---------- Trit playground (Mind page) ---------- */
+.trit-panel {
+  margin-top: 44px;
+  background: var(--surface);
+  border: 1px solid var(--line); border-top: 3px solid var(--gold);
+  padding: clamp(24px, 4vw, 44px);
+  box-shadow: 0 14px 34px rgba(90, 66, 10, 0.12);
+}
+.trit-bench {
+  display: flex; align-items: flex-end; gap: clamp(14px, 3vw, 30px); flex-wrap: wrap;
+}
+.trit-side { display: flex; flex-direction: column; gap: 8px; }
+.trit-label {
+  font-size: 0.74rem; font-weight: 600; letter-spacing: 0.18em;
+  text-transform: uppercase; color: var(--gold);
+}
+.trit-picker { display: flex; gap: 6px; }
+.trit-btn {
+  min-width: 52px; min-height: 48px; padding: 8px 10px;
+  background: transparent; color: var(--gold);
+  border: 1px solid var(--gold); cursor: pointer;
+  font-family: "Cinzel", serif; font-weight: 700; font-size: 1.05rem;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+.trit-btn:hover { background: var(--chip-bg); }
+.trit-btn:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.trit-btn.on { background: var(--gold); color: #171106; }
+.trit-result {
+  margin-left: auto; display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap;
+}
+.trit-eq { font-family: "Cormorant Garamond", serif; font-style: italic; font-weight: 600; font-size: 1.35rem; color: var(--ink-soft); }
+.trit-value { font-family: "Cinzel", serif; font-weight: 800; font-size: 2.4rem; color: var(--gold); line-height: 1; }
+.trit-opname { width: 100%; font-size: 0.8rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+.trit-tables {
+  margin-top: 34px; display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: clamp(14px, 3vw, 30px);
+}
+.trit-table-wrap { margin: 0; }
+.trit-table-wrap figcaption {
+  text-align: center; margin-bottom: 10px;
+  font-family: "Cinzel", serif; font-weight: 600; font-size: 1rem; color: var(--gold);
+}
+.trit-table { width: 100%; border-collapse: collapse; font-family: "Cinzel", serif; }
+.trit-table th, .trit-table td {
+  border: 1px solid var(--line); text-align: center;
+  padding: 9px 4px; font-size: 1rem; line-height: 1.2;
+}
+.trit-table th { color: var(--gold); font-weight: 700; background: var(--bg-deep); }
+.trit-table td { color: var(--ink-soft); transition: background 0.25s ease, color 0.25s ease; }
+.trit-table td.hot { background: var(--gold); color: #171106; font-weight: 700; }
+.trit-note { margin: 26px 0 0; color: var(--ink-soft); max-width: 62rem; }
+.trit-note strong { color: var(--ink); font-weight: 500; }
+.trit-adder { margin-top: 38px; padding-top: 30px; border-top: 1px solid var(--line); }
+.trit-adder h3 { font-family: "Cinzel", serif; font-weight: 700; font-size: 1.3rem; margin: 0; }
+.trit-adder p { margin: 12px 0 0; color: var(--ink-soft); max-width: 62rem; }
+.trit-adder code { color: var(--gold); }
+.trit-add-row {
+  margin-top: 22px; display: flex; align-items: flex-start;
+  gap: clamp(10px, 2.4vw, 22px); flex-wrap: wrap;
+}
+.trit-field { display: flex; flex-direction: column; gap: 6px; flex: 1 1 150px; }
+.trit-field > span:first-child {
+  font-size: 0.74rem; font-weight: 600; letter-spacing: 0.16em;
+  text-transform: uppercase; color: var(--gold);
+}
+.trit-field input {
+  width: 100%; padding: 12px 14px;
+  background: var(--bg); color: var(--ink);
+  border: 1px solid var(--line);
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  font-size: 1.25rem; letter-spacing: 0.3em; text-align: center;
+}
+.trit-field input:focus { outline: 2px solid var(--gold); outline-offset: 1px; border-color: var(--gold); }
+.trit-dec { font-size: 0.85rem; color: var(--muted); text-align: center; }
+.trit-plus {
+  font-family: "Cinzel", serif; font-weight: 700; font-size: 1.5rem; color: var(--gold);
+  padding-top: 34px; line-height: 1;
+}
+.trit-sum { display: flex; flex-direction: column; gap: 6px; flex: 1 1 150px; text-align: center; padding-top: 24px; }
+.trit-sum b {
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  font-weight: 700; font-size: 1.6rem; letter-spacing: 0.3em; color: var(--gold); line-height: 1.2;
+}
+.trit-sum span { font-size: 0.85rem; color: var(--muted); }
+.trit-error { margin: 14px 0 0; color: #b3402e; font-size: 0.95rem; }
+
+/* ---------- Teaser spec line (board counts, card footnotes) ---------- */
+.teaser .spec { margin-top: 10px; font-size: 0.92rem; color: var(--muted); }
+
+/* ---------- Agora thread rows ---------- */
+.thread-list { margin-top: 36px; border-top: 1px solid var(--line); }
+.thread-row {
+  display: flex; align-items: baseline; justify-content: space-between; gap: 14px;
+  padding: 18px 4px; border-bottom: 1px solid var(--line); flex-wrap: wrap;
+}
+.thread-row .t-main { min-width: 0; }
+.thread-row .t-title { font-family: "Cinzel", serif; font-weight: 600; font-size: 1.05rem; color: var(--ink); }
+.thread-row .t-meta { display: block; margin-top: 3px; color: var(--muted); font-size: 0.88rem; }
+.thread-row .t-meta b { color: var(--gold); font-weight: 600; }
+
+@media (max-width: 720px) {
+  .trit-tables { grid-template-columns: 1fr; }
+  .trit-result { margin-left: 0; }
+  .trit-plus { padding-top: 30px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html.js .finish-fill { width: var(--p, 0%); transition: none; }
+  .trit-btn, .trit-table td { transition: none; }
+}

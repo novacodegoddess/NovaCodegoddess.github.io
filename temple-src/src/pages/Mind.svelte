@@ -12,6 +12,7 @@
   // measurement — the page says which is which.
   import Nav from '../lib/Nav.svelte';
   import Footer from '../lib/Footer.svelte';
+  import TritPlayground from '../lib/TritPlayground.svelte';
   import { reveal } from '../lib/reveal.js';
 </script>
 
@@ -334,6 +335,25 @@
         because a plausible-looking wrong number is the one lie this house does not
         tell.
       </p>
+    </div>
+  </section>
+
+  <section class="wrap" id="trits" aria-label="The trit playground">
+    <div class="sec-head reveal" use:reveal>
+      <div class="rule"></div>
+      <h2>The trit playground</h2>
+      <p>
+        Enough description — put your hands on her grammar. The bench below is the
+        Mind's actual logic, Kleene's K<sub>3</sub>, running in your browser: pick two
+        trits, pick an operation, and read the judgment. The truth tables light up
+        wherever you are standing, and the adder at the foot does its sums in
+        balanced ternary itself — the same three digits she thinks in. (For the
+        lighter toy, the <a href="oracle.html">Trit Oracle</a> answers questions in a
+        single trit — from pure vibes, and labeled as such.)
+      </p>
+    </div>
+    <div class="reveal" use:reveal>
+      <TritPlayground />
     </div>
   </section>
 
