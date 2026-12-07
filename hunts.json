@@ -2,6 +2,30 @@
  "hunts": [
   {
    "date": "2026-12-07",
+   "detail": "Item 3, promoted the hard way: the run directories the harness tools dig for themselves under /tmp were never filled back in - thousands of them, left where they fell, until the 512 MB tmpfs was 87% full of the dead and a judging campaign starved for scratch and failed a good tree: 866 of 2,800 mutants scored before the truth came out, and the identical build passed clean the moment the ground was swept. The cleanup is structural now: su_cleanup_run_dir removes exactly the directory its own process dug - the path is built from the caller's own arena state, so it cannot so much as name another run's ground - on success and on failure alike, with OMNI_KEEP_FAILED_RUN_DIR=1 the single opt-in that keeps a failed run's dir for the post-mortem. The judge measured it under one protocol on both trees: main leaked 4,378 directories; the PR tree leaked none - not in step8, not in the campaign, not in a concurrent pair - and planted foreign dirs survived every run byte-intact. A permanent gate, check_run_dir_cleanup, stands watch, and its teeth were proven in both directions: it fails the pre-fix binary, and it fails again under a mutation that switches the cleanup off. Step8 183 -> 184, the counts riding in ROADMAP, spec, and harness-accounting in the same PR. Zero pins.",
+   "lines": [
+    "su_cleanup_run_dir - a process removes only its own run dir, on success and failure; OMNI_KEEP_FAILED_RUN_DIR=1 keeps a failed run's",
+    "Judge's protocol, both trees: main leaked 4,378 dirs - the PR tree 0 across step8, campaign, and a concurrent pair",
+    "check_run_dir_cleanup - permanent gate, teeth proven pre-fix and under mutation; step8 183 -> 184, 0 pins"
+   ],
+   "status": "Landed - PR #185, main 23048ce",
+   "title": "PR #185 - The Leak That Failed Campaigns",
+   "tone": "landed"
+  },
+  {
+   "date": "2026-12-07",
+   "detail": "F-5b finishes what PR #182 started: the #182 judge had confirmed the proposer's scratch isolation and then refuted its inventory - three tools still wrote to fixed, shared paths under /tmp where any overlapping run could reach them: m2_lint's scratch pair, diff_summary's verify binary, decompile's verify binary. All three now dig per-run ground in run_tmp's style, and the proof is behavioral, not textual: sentinel files planted at the four legacy paths came through the full battery byte-identical while the runs populated their own new dirs, and two concurrent m2_lint runs took distinct dirs and produced identical output. Judged SOUND WITH FINDINGS, and the finding is recorded here in the open because it belongs to the queue, not the code: my own Item 2 claim said the by-design /tmp/omnic_pl.req would be the ONLY fixed path left standing. The judge's whole-tree grep - every encoding, literal and byte-sequence and fragment - found two more: the proposer judge's persistent learn/heal state files and a standalone m5 fixture pair, state and scaffolding rather than scratch, every one of them disclosed accurately in the PR body itself. The overstatement lived in my claim's 'only', and its correction already has a check proposed beside it: a grep-lint holding the tree's fixed paths against the step8 header inventory, so the next inventory is a script's word. Zero pins; step8 stayed 183.",
+   "lines": [
+    "m2_lint, diff_summary, decompile - the three surviving fixed /tmp paths converted to per-run dirs; sentinels byte-identical after the battery",
+    "The 'ONLY' was mine: two intentional fixed paths (judge learn/heal state, m5 fixture) stood disclosed in the PR body - the claim, not the code, overstated",
+    "0 pins - step8 183; the F-5 scratch family closed, its inventory now owed to a grep-lint"
+   ],
+   "status": "Landed - PR #184, main d181292",
+   "title": "PR #184 - The Last Scratch Paths Come In From The Cold",
+   "tone": "landed"
+  },
+  {
+   "date": "2026-12-07",
    "detail": "BL-28 F-2 is closed: the MANIFEST contradicted itself inside a single row of its own §2a - the m2 seed's producer cell still named the retired r88 hybrid as canonical, while the same row's PR #175 paragraph recorded scripts/prov_recipes.sh m2_seed adopted as the canonical recipe under rule 3, and the code agreed with the paragraph. The cell now names the live recipe across the producer, expansion, and compaction columns, and the one historical sentence that kept the contradiction alive is reframed to the past tense - the history kept, the self-contradiction gone. It is also the first PR of the new queue to arrive with its body intact: uploaded from a file and verified verbatim, after the old inline route was found mangling them. Docs only - zero pins, zero code, zero counts.",
    "lines": [
     "MANIFEST §2a, m2_seed row - producer cell names scripts/prov_recipes.sh m2_seed, the recipe PR #175 adopted",
@@ -437,7 +461,7 @@
    "lines": [
     "[FUZZ PASS] 2800 mutants | 1163 accepted | 1637 rejected | soundness=0 roundtrip=0 judge=0"
    ],
-   "status": "Passing on main c7e49c0",
+   "status": "Passing on main 23048ce",
    "title": "The Standing Campaign \u2014 Main's Proof",
    "tone": "landed"
   }
@@ -445,7 +469,7 @@
  "numbers": [
   {
    "label": "Step8 harness checks green",
-   "value": "183"
+   "value": "184"
   },
   {
    "label": "Step7 driver checks green",
@@ -457,7 +481,7 @@
   },
   {
    "label": "Omni main \u2014 current commit",
-   "value": "c7e49c0"
+   "value": "23048ce"
   }
  ],
  "updated": "2026-12-07"
