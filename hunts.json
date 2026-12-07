@@ -1,6 +1,113 @@
 {
  "hunts": [
   {
+   "date": "2026-12-07",
+   "detail": "The last of the audit-fix queue, and the queue is closed: the harness tools once shared fixed scratch paths under /tmp, so overlapping runs could reach into each other's working files - and one shared path doubled as a side channel between proposer runs. A new leaf, pure/harness/run_tmp.omni, gives all nine harness tools a scratch directory of their own per run, keyed by the system clock, and the /tmp/omni_plv_j side channel is eliminated. Disclosed in the open rather than buried: the driver's fixed request path /tmp/omnic_pl.req remains shared, left untouched deliberately so omnic_pure.elf's pin does not move - the residue is named in the harness, where the next hunt can find it. Zero pins.",
+   "lines": [
+    "run_tmp.omni - per-run scratch isolation for all 9 harness tools; the omni_plv_j side channel gone",
+    "Residue on record: /tmp/omnic_pl.req still shared by design - 0 pins on omnic_pure.elf",
+    "Battery on main 076d00c: step7 70/0 - step8 183/0 - campaign 2800 | 1163 | 1637 | 0/0/0"
+   ],
+   "status": "Landed - PR #182, main 076d00c",
+   "title": "PR #182 - The Proposer's Scratch, Isolated",
+   "tone": "landed"
+  },
+  {
+   "date": "2026-12-07",
+   "detail": "The fix the PR #174 judge ordered, landed as its own PR: the Photo port's envelope checks were fail-silent - the program never read the status word its doorway calls produced, so a rejected envelope could sail on as if it had passed. The port now fails closed: ph8_require_ok traps through M2's T_OOB on any non-zero status (4001/4003) - rc=1, zero bytes of stdout - and the gate carries corrupted-model probes, a flipped pack5 byte and a saturated bias, so the trap is proven against a model that lies, not just a status that complains. The flaw was unreachable from the committed model and backstopped by the gate; now it is neither. Zero pins, as ordered.",
+   "lines": [
+    "ph8_require_ok - non-zero status traps via T_OOB (rc=1, 0 B stdout), never sails on silently",
+    "Corrupted-model gate probes: flipped pack5 byte and 0x7FFFFFFF bias both caught",
+    "0 pins - the #174 finding closed in code, not in prose"
+   ],
+   "status": "Landed - PR #181, main 16df3ad",
+   "title": "PR #181 - The Photo Port Fails Closed",
+   "tone": "landed"
+  },
+  {
+   "date": "2026-12-07",
+   "detail": "F-6 is dead: the decompiler printed its offsets in a fixed four-hex-digit form, so any offset at or past 0x10000 wrapped - the rendering quietly claimed a small address for a large one, in the one tool whose whole job is to say exactly where things are. dc_hex_width now prints four digits below 0x10000 and as many as the value needs above it; every rendering below the boundary is byte-identical to what it was, so nothing true changed and nothing false survives. A permanent gate, check_decompile_offset_nowrap, stands watch over the class. Step8 182 -> 183. Zero pins.",
+   "lines": [
+    "dc_hex_width(v) - 4 digits below 0x10000, wider above; sub-0x10000 views byte-identical",
+    "check_decompile_offset_nowrap - permanent gate; step8 182 -> 183",
+    "0 pins"
+   ],
+   "status": "Landed - PR #180, main 98cfa88",
+   "title": "PR #180 - The Decompiler's Offsets Stop Wrapping",
+   "tone": "landed"
+  },
+  {
+   "date": "2026-12-07",
+   "detail": "F-3 is dead: the harness's FIFO gate had a race in it - the writer closed and reopened the pipe before the reader had reached EOF, so the gate's verdict depended on the scheduler's mood, and the external auditor measured it failing two of three step8 runs on a quiet box. The fix is fifty milliseconds of honesty: after exec 3>&-, check_fifo_writer waits out a sleep 0.05 window so the old reader observes a genuine EOF before the next round opens. The first approach - a nonblocking probe that could deadlock if the next reader opened early - was caught by its own author mid-build and scrapped before it shipped; the record keeps that too. Harness only. Zero pins.",
+   "lines": [
+    "check_fifo_writer - a sleep 0.05 window after close; the reader's EOF is real now",
+    "Pre-fix flake measured by the external auditor at 2 of 3 step8 runs (BL-28)",
+    "Deadlocking first approach caught by its author and scrapped - 0 pins, harness only"
+   ],
+   "status": "Landed - PR #178, main bd662a8",
+   "title": "PR #178 - The FIFO Race, Put to Sleep",
+   "tone": "landed"
+  },
+  {
+   "date": "2026-12-06",
+   "detail": "The precision pass: F-4 and F-7 were not code defects but claims in the record that said more, or other, than the trees could back. Four documents - source-of-truth.md, PURE_SELF_HOST_ROADMAP.md, DECISIONS.md, PLAN.md - were walked claim by claim and narrowed to what is actually true, in the same spirit as the docs audit that opened this queue: a record that overstates itself is a defect with a longer fuse. Docs only - zero pins, zero code, zero counts.",
+   "lines": [
+    "4 files walked claim by claim - source-of-truth, roadmap, DECISIONS, PLAN",
+    "Docs only - 0 pins, 0 code, 0 gate counts"
+   ],
+   "status": "Landed - PR #179, main fbad0d4",
+   "title": "PR #179 - Precision in the Record",
+   "tone": "landed"
+  },
+  {
+   "date": "2026-12-06",
+   "detail": "Item 1b closes the drift register: m4_standalone's seed had drifted from its sources - 59,342 B committed against 59,602 B regenerated - hidden under a CROSS_CHECK_OWED label even though the regeneration path stood in-tree the whole time; and mod_parse, labeled HYBRID and not regenerable, in fact regenerates byte-exact in-tree. Both are adopted under full recipe discipline: the baseline control reproduced the era seed byte-exact, the fixed point proven, and PROV's census now reads regenerated=8, drifted=0, not_regenerable=0, cross_check_owed=0 - nothing owed, nothing excused. Liveness proven by mutation: a one-byte edit to either source, unregenerated, makes PROV report DRIFTED and step8 fail on the PROV legs alone. Two pins moved; the citation sweep found neither artifact in the TCB set.",
+   "lines": [
+    "m4_standalone seed 59,602 B 0x38421364AF55F373 - m4.elf 99,917 B 0x92E592F7DC38A20E",
+    "mod_parse regenerates BYTE_EQUAL under the new RECIPE class - the HYBRID label retired",
+    "PROV census: regenerated=8, drifted=0, cross_check_owed=0 - mutation probes fail step8 on PROV alone"
+   ],
+   "status": "Landed - PR #176, main 07b2be1",
+   "title": "PR #176 - The Last Two Drifts, Adopted",
+   "tone": "landed"
+  },
+  {
+   "date": "2026-12-06",
+   "detail": "The evidence can travel now: BL-27's F-10 found that the Photo bench numbers quoted in the doorway evidence - 86/128 agreement, MAE 0.1626 - rested on a float checkpoint that lived outside this repository, in the Photo program's own workspace, so no reader of the repo alone could recompute them. The evidence file now records the artifact's canonical home and both of its hashes, computed and written into the record: any reader holding the checkpoint can verify it is the very file the numbers came from. Docs only - zero pins, zero code.",
+   "lines": [
+    "weights_W1_twoplane_deployed.npz - 136,207 B, SHA-256 and FNV-1a64 recorded in the evidence",
+    "The artifact's canonical home named - the bench numbers recomputable by any holder",
+    "Docs only - 0 pins, 0 code"
+   ],
+   "status": "Landed - PR #177, main aeadedb",
+   "title": "PR #177 - The Photo Evidence Can Travel",
+   "tone": "landed"
+  },
+  {
+   "date": "2026-12-06",
+   "detail": "Item 1 of the audit-fix queue: the m2 seed had drifted from its sources, and the provenance ledger was carrying the fact as an IOU instead of a gate. The regeneration is adopted - two pins moved, m2 seed and m2.elf, under baseline control and a proven fixed point - and PROV is now load-bearing in the open: the judge's mutation probe edited one byte of source without regenerating and step8 failed 180/2 with PROV reporting the drift, exactly the legs that should scream and no others. The external auditor's independent regeneration came out byte-identical to the adopted seed (BL-28) - two hands, one artifact. Step8 stayed 182; the PROV census after adoption reads regenerated=6, drifted=0.",
+   "lines": [
+    "m2 seed 109,048 B 0x569E466F827AD8E9 - m2.elf 158,469 B 0x32482D4EA17C25A0",
+    "One-byte mutation probe: step8 FAIL 180/2, PROV DRIFTED - liveness proven, not asserted",
+    "External auditor's independent regen byte-identical (BL-28) - step8 182"
+   ],
+   "status": "Landed - PR #175, main 20a8fd4",
+   "title": "PR #175 - The m2 Drift, Adopted Under PROV",
+   "tone": "landed"
+  },
+  {
+   "date": "2026-12-06",
+   "detail": "Omni Photo's Rung 8 winner - the W1 two-plane model - re-ported through the tensor doorway in its current form, judged SOUND WITH FINDINGS and landed with its warts in the open. The judge's own measurement would not support the evidence file's MAE figure (0.0885 claimed; approximately 0.0079 measured), and the number was corrected by a docs-only commit before the merge rather than defended. And the port's i32/pack5 envelope checks proved fail-silent - the status word was never read - unreachable from the committed model and backstopped by the gate, but a real flaw, ordered fixed as its own PR and closed tonight as PR #181. Zero pins; step8 182.",
+   "lines": [
+    "W1-2P forward pass re-ported through the doorway - 0 pins, step8 182",
+    "Evidence MAE corrected on the judge's measurement before merge - the correction is in the record",
+    "Fail-silent envelope checks found by the judge; fixed in code as PR #181"
+   ],
+   "status": "Landed - PR #174, main 961bc19",
+   "title": "PR #174 - Photo Rung 8, Through the Door Again",
+   "tone": "landed"
+  },
+  {
    "date": "2026-12-06",
    "detail": "The repo's memory is reconciled with its artifacts: a full audit of the Omni docs - some 140 claims checked by hand against the trees, the scripts, and the pins - found 23 stale claims, 15 of them load-bearing. The worst was the README pin table: four of its nine rows disagreed with the MANIFEST and the rebuild script while everything else agreed, so the front door was the one lying room in the house. This PR closes the register: every corrected value verified against its source before it was written, the source-of-truth doorway census recounting the surface as it stands, the spec's standalone-AOT list marked as the historical record it is, the MANIFEST provenance cells naming the PRs that actually produced their artifacts. Docs only - zero pins, zero code, zero counts.",
    "lines": [
@@ -318,7 +425,7 @@
    "lines": [
     "[FUZZ PASS] 2800 mutants | 1163 accepted | 1637 rejected | soundness=0 roundtrip=0 judge=0"
    ],
-   "status": "Passing on main 055f026",
+   "status": "Passing on main 076d00c",
    "title": "The Standing Campaign \u2014 Main's Proof",
    "tone": "landed"
   }
@@ -326,7 +433,7 @@
  "numbers": [
   {
    "label": "Step8 harness checks green",
-   "value": "181"
+   "value": "183"
   },
   {
    "label": "Step7 driver checks green",
@@ -338,8 +445,8 @@
   },
   {
    "label": "Omni main \u2014 current commit",
-   "value": "055f026"
+   "value": "076d00c"
   }
  ],
- "updated": "2026-12-06"
+ "updated": "2026-12-07"
 }

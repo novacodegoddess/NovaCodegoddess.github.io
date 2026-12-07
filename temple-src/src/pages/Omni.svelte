@@ -81,7 +81,7 @@
           pull requests: a baseline control first, a fixed point proven, an evidence
           file in the record, a permanent gate added to the harness, and a cold judge
           who was not in the room when the work was done. Today's harness stands at
-          <strong>181 permanent checks</strong>, and the campaign record runs
+          <strong>183 permanent checks</strong>, and the campaign record runs
           <strong>2,800 mutants at a time</strong> against them.
         </p>
       </div>
