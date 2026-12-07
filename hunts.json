@@ -2,6 +2,18 @@
  "hunts": [
   {
    "date": "2026-12-07",
+   "detail": "Item 4 is the F-5 family's last leg, and it closes the scratch saga where it began: at the moment of digging. PR #182 gave every run its own ground under /tmp, and PR #185 taught the harness to fill its holes back in - but su_init_run_dir, the helper that digs, would still move into a directory that already existed, whoever had dug it, and a planted or leftover dir at a predictable name could be inherited as a run's own ground. The digging fails closed now: the helper tries sixteen candidate names in turn and settles only in a directory its own mkdir created - anything already standing is passed over, never adopted - and if all sixteen are taken, it traps (T_OOB) and stops cold rather than improvise on foreign ground. The judge came at it directly: all sixteen candidates pre-created as directories, then all sixteen again as plain files - the trap held both times, rc=1 with zero bytes on stdout, and sentinel files planted inside the foreign dirs came through byte-identical. The census of call sites is exact: twelve, all routed through the helper, zero bypasses - and the ordinary path is untouched, a run whose first candidate is free getting a name byte-identical to the one it always got. No new gate line was needed: the run-dir cleanup gate from PR #185 grew a fifth leg for the exhaustion case, and the accounting stayed honest, 122 pass sites at base and head alike. Step8 holds at 184. Zero pins.",
+   "lines": [
+    "su_init_run_dir tries 16 candidates and settles only where its own mkdir dug - exhaustion traps T_OOB, rc=1, 0 B stdout",
+    "Judge's probes: all 16 pre-created as dirs, then as files - trap held both times, foreign sentinels byte-identical",
+    "12 call sites, zero bypass; the free-path name is byte-identical - step8 holds 184, 0 pins"
+   ],
+   "status": "Landed - PR #186, main be06e56",
+   "title": "PR #186 - The Door Only Opens For Its Maker",
+   "tone": "landed"
+  },
+  {
+   "date": "2026-12-07",
    "detail": "Item 3, promoted the hard way: the run directories the harness tools dig for themselves under /tmp were never filled back in - thousands of them, left where they fell, until the 512 MB tmpfs was 87% full of the dead and a judging campaign starved for scratch and failed a good tree: 866 of 2,800 mutants scored before the truth came out, and the identical build passed clean the moment the ground was swept. The cleanup is structural now: su_cleanup_run_dir removes exactly the directory its own process dug - the path is built from the caller's own arena state, so it cannot so much as name another run's ground - on success and on failure alike, with OMNI_KEEP_FAILED_RUN_DIR=1 the single opt-in that keeps a failed run's dir for the post-mortem. The judge measured it under one protocol on both trees: main leaked 4,378 directories; the PR tree leaked none - not in step8, not in the campaign, not in a concurrent pair - and planted foreign dirs survived every run byte-intact. A permanent gate, check_run_dir_cleanup, stands watch, and its teeth were proven in both directions: it fails the pre-fix binary, and it fails again under a mutation that switches the cleanup off. Step8 183 -> 184, the counts riding in ROADMAP, spec, and harness-accounting in the same PR. Zero pins.",
    "lines": [
     "su_cleanup_run_dir - a process removes only its own run dir, on success and failure; OMNI_KEEP_FAILED_RUN_DIR=1 keeps a failed run's",
@@ -461,7 +473,7 @@
    "lines": [
     "[FUZZ PASS] 2800 mutants | 1163 accepted | 1637 rejected | soundness=0 roundtrip=0 judge=0"
    ],
-   "status": "Passing on main 23048ce",
+   "status": "Passing on main be06e56",
    "title": "The Standing Campaign \u2014 Main's Proof",
    "tone": "landed"
   }
@@ -481,7 +493,7 @@
   },
   {
    "label": "Omni main \u2014 current commit",
-   "value": "23048ce"
+   "value": "be06e56"
   }
  ],
  "updated": "2026-12-07"
