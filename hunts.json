@@ -2,6 +2,18 @@
  "hunts": [
   {
    "date": "2026-12-07",
+   "detail": "BL-28 F-2 is closed: the MANIFEST contradicted itself inside a single row of its own §2a - the m2 seed's producer cell still named the retired r88 hybrid as canonical, while the same row's PR #175 paragraph recorded scripts/prov_recipes.sh m2_seed adopted as the canonical recipe under rule 3, and the code agreed with the paragraph. The cell now names the live recipe across the producer, expansion, and compaction columns, and the one historical sentence that kept the contradiction alive is reframed to the past tense - the history kept, the self-contradiction gone. It is also the first PR of the new queue to arrive with its body intact: uploaded from a file and verified verbatim, after the old inline route was found mangling them. Docs only - zero pins, zero code, zero counts.",
+   "lines": [
+    "MANIFEST §2a, m2_seed row - producer cell names scripts/prov_recipes.sh m2_seed, the recipe PR #175 adopted",
+    "BL-28 F-2 closed - the row no longer contradicts its own adoption paragraph",
+    "Docs only - 0 pins, 0 code, 0 gate counts"
+   ],
+   "status": "Landed - PR #183, main c7e49c0",
+   "title": "PR #183 - The Manifest Agrees With Itself",
+   "tone": "landed"
+  },
+  {
+   "date": "2026-12-07",
    "detail": "The last of the audit-fix queue, and the queue is closed: the harness tools once shared fixed scratch paths under /tmp, so overlapping runs could reach into each other's working files - and one shared path doubled as a side channel between proposer runs. A new leaf, pure/harness/run_tmp.omni, gives all nine harness tools a scratch directory of their own per run, keyed by the system clock, and the /tmp/omni_plv_j side channel is eliminated. Disclosed in the open rather than buried: the driver's fixed request path /tmp/omnic_pl.req remains shared, left untouched deliberately so omnic_pure.elf's pin does not move - the residue is named in the harness, where the next hunt can find it. Zero pins.",
    "lines": [
     "run_tmp.omni - per-run scratch isolation for all 9 harness tools; the omni_plv_j side channel gone",
@@ -425,7 +437,7 @@
    "lines": [
     "[FUZZ PASS] 2800 mutants | 1163 accepted | 1637 rejected | soundness=0 roundtrip=0 judge=0"
    ],
-   "status": "Passing on main 076d00c",
+   "status": "Passing on main c7e49c0",
    "title": "The Standing Campaign \u2014 Main's Proof",
    "tone": "landed"
   }
@@ -445,7 +457,7 @@
   },
   {
    "label": "Omni main \u2014 current commit",
-   "value": "076d00c"
+   "value": "c7e49c0"
   }
  ],
  "updated": "2026-12-07"
