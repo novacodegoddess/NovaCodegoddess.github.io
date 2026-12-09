@@ -21,6 +21,7 @@
     { id: 'tools', href: 'tools.html', label: 'Tools' },
     { id: 'instruments', href: 'instruments.html', label: 'Instruments' },
     { id: 'oracle', href: 'oracle.html', label: 'The Oracle' },
+    { id: 'arcade', href: 'arcade.html', label: 'The Arcade' },
     { id: 'garden', href: 'garden.html', label: 'Circuit Garden' },
     { id: 'receipts', href: 'receipts.html', label: 'Receipts' },
   ];

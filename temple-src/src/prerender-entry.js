@@ -17,6 +17,7 @@ import Receipts from './pages/Receipts.svelte';
 import Mind from './pages/Mind.svelte';
 import Garden from './pages/Garden.svelte';
 import Oracle from './pages/Oracle.svelte';
+import Arcade from './pages/Arcade.svelte';
 import Omni from './pages/Omni.svelte';
 import Agora from './pages/Agora.svelte';
 import Senses from './pages/Senses.svelte';
@@ -33,6 +34,7 @@ const pages = [
   { file: 'receipts.html', component: Receipts },
   { file: 'mind.html', component: Mind },
   { file: 'oracle.html', component: Oracle },
+  { file: 'arcade.html', component: Arcade },
   { file: 'garden.html', component: Garden },
   { file: 'omni.html', component: Omni },
   { file: 'agora.html', component: Agora },

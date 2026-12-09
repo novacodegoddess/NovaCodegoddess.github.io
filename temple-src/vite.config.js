@@ -25,6 +25,7 @@ export default defineConfig({
         receipts: resolve(__dirname, 'receipts.html'),
         mind: resolve(__dirname, 'mind.html'),
         oracle: resolve(__dirname, 'oracle.html'),
+        arcade: resolve(__dirname, 'arcade.html'),
         garden: resolve(__dirname, 'garden.html'),
         omni: resolve(__dirname, 'omni.html'),
         agora: resolve(__dirname, 'agora.html'),
