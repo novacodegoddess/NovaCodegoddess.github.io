@@ -119,12 +119,12 @@
       <div class="power reveal" use:reveal>
         <span class="num">II</span>
         <h3>The runner takes it</h3>
-        <p>Nova's runner polls the queue every 15 minutes and claims the job. Verify jobs go to the <strong>cold judge</strong>; scan jobs go to <strong>Tripwire</strong>.</p>
+        <p>Scan jobs are drained on the edge by the broker's own cron and go to <strong>Tripwire</strong> — verdicts typically land within ~5 minutes. Verify jobs are claimed by Nova's runner, which polls the queue every 15 minutes, and go to the <strong>cold judge</strong>.</p>
       </div>
       <div class="power reveal" use:reveal>
         <span class="num">III</span>
         <h3>The verdict lands</h3>
-        <p>Poll the job id and the verdict is there — result, summary, findings, and the <strong>name of the judge that produced it</strong>. Verdicts typically land within ~15 minutes.</p>
+        <p>Poll the job id and the verdict is there — result, summary, findings, and the <strong>name of the judge that produced it</strong>. Scan verdicts typically land within ~5 minutes; verify verdicts within ~15 minutes.</p>
       </div>
     </div>
   </section>

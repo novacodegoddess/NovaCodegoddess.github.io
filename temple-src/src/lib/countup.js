@@ -1,7 +1,7 @@
 // Count-up action for the numbers band. The prerendered markup already
 // carries the final values (readable with no JS); on the client, when a
 // value scrolls into view, its integer tokens count up from zero to the
-// real figures — "2800 | 1163 | 1637 | 0/0/0" ticks every number at
+// real figures — "2800 | 1164 | 1636 | 0/0/0" ticks every number at
 // once, separators untouched. Non-numeric values (a commit hash) are
 // left exactly as they stand. Under prefers-reduced-motion nothing
 // animates: the true values simply are.
